@@ -1,0 +1,1 @@
+# This file contains all the paths to the files of the generated characters
