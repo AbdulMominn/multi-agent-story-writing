@@ -7,11 +7,13 @@ from agents.Base import Agent, RequestParameters
 
 class CharacterAgent(Agent):
     def __init__(self, storage_path=os.getenv("STORAGE_CHARACTER"),
-                 engineering_path=os.getenv("ENGINEERING_CHARACTER")):
-        project_root = Path(__file__).resolve().parents[2]
+                 engineering_path=os.getenv("ENGINEERING_CHARACTER"),
+                 path_appendix="../.."):
+        self.storage_path = Path(path_appendix + "/" + storage_path)
+        self.engineering_path = Path(path_appendix + "/" + engineering_path)
 
-        self.storage_path = Path(project_root / storage_path)
-        self.engineering_path = Path(project_root / engineering_path)
+        self.paths_file = self.storage_path / "paths.txt"
+
         super().__init__(self.storage_path, self.engineering_path)
         Path(self.storage_path).mkdir(parents=True, exist_ok=True)
 
@@ -20,6 +22,9 @@ class CharacterAgent(Agent):
         """
         Generates the character and saves them
         """
+
+        print()
+        print("Character Agent: Generating the character.")
 
         # Load the prompt template
         with open(self.engineering_path, "r", encoding="utf-8") as f:
@@ -43,29 +48,22 @@ class CharacterAgent(Agent):
         response = ollama.generate(model=parameters.model_name, prompt=prompt)
 
         output_text = response.get("response", "").strip()
-        print(output_text)
+        #print(output_text)
 
-    def save_output(self, output, filename):
+        self.save_output(output_text)
 
-        paths_file = self.storage_path / "paths.txt"
+    def save_output(self, output, filename = "file.txt"):
 
-        # Delete all files in the folder except paths.txt
-        # Used here only for the time being
-        # Should be used at the very start of the whole system running
-        for file in self.storage_path.iterdir():
-            if file.is_file() and file.name != "paths.txt":
-                file.unlink()
-
-        with open(paths_file, "w", encoding="utf-8") as f:
-            pass
+        print()
+        print("Character Agent: Saving the Character.")
 
         # Extract character name from "Text: [name]"
-        name_line = next((line for line in output.splitlines() if line.startswith("Text:")), None)
+        name_line = next((line for line in output.splitlines() if line.startswith("Name:")), None)
 
         if not name_line:
             raise ValueError("Character name not found in text")
 
-        character_name = name_line.replace("Text:", "").strip()
+        character_name = name_line.replace("Name:", "").strip()
 
         # Create the filename
         filename = f"{character_name.replace(' ', '_')}.txt"
@@ -76,7 +74,7 @@ class CharacterAgent(Agent):
             f.write(output)
 
         # Append path to paths.txt
-        with open(paths_file, "a", encoding="utf-8") as f:
+        with open(self.paths_file, "a", encoding="utf-8") as f:
             f.write(f"{character_name}={file_path}\n")
 
         return file_path

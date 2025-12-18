@@ -1,6 +1,4 @@
 def main():
-    # test_character_agent.py
-
     import os
     from pathlib import Path
     from dotenv import load_dotenv  # pip install python-dotenv
@@ -8,7 +6,6 @@ def main():
     # Path to your .env file
     dotenv_path = Path(__file__).resolve().parents[2] / ".env"
     load_dotenv(dotenv_path)
-    from CharacterAgent import CharacterAgent
 
     print("STORAGE_CHARACTER:", os.getenv("STORAGE_CHARACTER"))
     print("ENGINEERING_CHARACTER:", os.getenv("ENGINEERING_CHARACTER"))
@@ -21,11 +18,14 @@ def main():
     from agents.CharacterAgent import CharacterAgent
     from agents.Base import RequestParameters
     from llm.start_llm import  start_ollama_model
+    from agents.helpers import Cleaner
 
     start_ollama_model()
 
     # Create the agent
-    agent = CharacterAgent.CharacterAgent()  # uses .env values automatically
+    agent = CharacterAgent()  # uses .env values automatically
+
+    Cleaner().clean()
 
     # Define the story/character parameters
     params = RequestParameters(

@@ -19,9 +19,12 @@ class RequestParameters:
 
 class Agent(ABC):
 
-    def __init__(self, storage_path, engineering_path):
+    def __init__(self, storage_path, engineering_path,
+                 path_appendix = "../.." # - the appendix like ../../ to get to the project root (god i hate python file management)
+                 ):
         self.storage_path = storage_path # where the generated text is stored
         self.engineering_path = engineering_path # where the prompt engineering files are stored
+        self.path_appendix = path_appendix
 
     @abstractmethod
     def generate(self, parameters: RequestParameters, llm_input: str):
