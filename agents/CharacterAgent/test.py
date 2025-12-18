@@ -31,7 +31,7 @@ def main():
     params = RequestParameters(
         genre=["sci-fi"],
         tone=["mysterious"],
-        length=1200,
+        writing_style="professional, but easy to understand",
         main_idea="A stranded engineer on a distant planet"
     )
 

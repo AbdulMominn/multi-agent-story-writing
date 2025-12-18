@@ -1,0 +1,3 @@
+The Nine Lives of Mr. Whiskerton=../../memory/PlotAgent/plot/plot/The_Nine_Lives_of_Mr._Whiskerton.txt
+The Nine Lives of Mr. Whiskerton=../../memory/PlotAgent/plot/plot/The_Nine_Lives_of_Mr._Whiskerton.txt
+The Last Purr of Blackthorn Manor=../../memory/PlotAgent/plot/plot/The_Last_Purr_of_Blackthorn_Manor.txt

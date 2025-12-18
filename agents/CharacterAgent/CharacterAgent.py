@@ -17,8 +17,25 @@ class CharacterAgent(Agent):
         super().__init__(self.storage_path, self.engineering_path)
         Path(self.storage_path).mkdir(parents=True, exist_ok=True)
 
-    def generate(self, parameters: RequestParameters, llm_input):
 
+
+
+    def generate(self, parameters: RequestParameters, llm_input, mode="character"):
+
+        """
+        Executes the method for generating requested info
+        mode: character
+        """
+
+        if mode == "character":
+            self.generate_character(parameters, llm_input)
+        else:
+            raise AttributeError("Mode not supported")
+
+
+
+
+    def generate_character(self, parameters: RequestParameters, llm_input):
         """
         Generates the character and saves them
         """
@@ -34,7 +51,7 @@ class CharacterAgent(Agent):
         request_dict = {
             "genre": parameters.genre,
             "tone": parameters.tone,
-            "length": parameters.length,
+            "writing_style": parameters.writing_style,
             "main_idea": parameters.main_idea
         }
         request_str = json.dumps(request_dict, indent=2)
@@ -42,39 +59,47 @@ class CharacterAgent(Agent):
         # Add the info provided by user to the prompt
         prompt = template.replace("{user_request}", request_str)
 
-        #Add the LLM input (character idea here)
+        # Add the LLM input (character idea here)
         prompt = prompt.replace("{character_idea}", llm_input)
+
+
 
         response = ollama.generate(model=parameters.model_name, prompt=prompt)
 
         output_text = response.get("response", "").strip()
-        #print(output_text)
+        # print(output_text)
 
-        self.save_output(output_text)
 
-    def save_output(self, output, filename = "file.txt"):
-
-        print()
-        print("Character Agent: Saving the Character.")
 
         # Extract character name from "Text: [name]"
-        name_line = next((line for line in output.splitlines() if line.startswith("Name:")), None)
+        name_line = next((line for line in output_text.splitlines() if line.startswith("Name:")), None)
 
         if not name_line:
             raise ValueError("Character name not found in text")
 
         character_name = name_line.replace("Name:", "").strip()
 
-        # Create the filename
-        filename = f"{character_name.replace(' ', '_')}.txt"
-        file_path = self.storage_path / filename
+        self.save_output(output_text, dirpath=self.storage_path, filename=character_name)
 
-        # Save the character text
+
+
+
+    def save_output(self, output, dirpath, filename):
+        print()
+
+        print("Character Agent: Saving the File.")
+
+        # Create the filename
+        file = f"{filename.replace(' ', '_')}.txt"
+
+        file_path = dirpath / file
+
+        # Save the text
         with open(file_path, "w", encoding="utf-8") as f:
             f.write(output)
 
         # Append path to paths.txt
         with open(self.paths_file, "a", encoding="utf-8") as f:
-            f.write(f"{character_name}={file_path}\n")
+            f.write(f"{filename}={file_path}\n")
 
         return file_path

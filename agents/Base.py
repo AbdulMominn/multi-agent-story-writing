@@ -9,7 +9,8 @@ class RequestParameters:
     """
     genre: List[str]  # e.g., "sci-fi", "fantasy", "mystery"
     tone: List[str]  # e.g., "mysterious", "humorous", "dark"
-    length: int  # total word count target (1000-1500)
+    writing_style: str
+    length: int = 1500 # total word count target (1000-1500)
     main_idea: Optional[str] = ""  # short description of the story idea
     model_name: str = "ministral-3:8b"
 
@@ -27,7 +28,7 @@ class Agent(ABC):
         self.path_appendix = path_appendix
 
     @abstractmethod
-    def generate(self, parameters: RequestParameters, llm_input: str):
+    def generate(self, parameters: RequestParameters, llm_input: str, mode: str):
         """
         Main method that generates output.
         input_data: dict or path to previous agent output
@@ -36,7 +37,7 @@ class Agent(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def save_output(self, output, filename):
+    def save_output(self, output, dirpath, filename):
         """
         Save the agent output to a file (.txt probably)
         """

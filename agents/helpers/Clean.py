@@ -14,6 +14,13 @@ class Cleaner:
         self.directories = []
         # add all the folders that need to be cleaned here
         self.directories.append(Path(path_appendix + "/" + os.getenv("STORAGE_CHARACTER")))
+        self.directories.append(Path(path_appendix + "/" + os.getenv("STORAGE_PLOT") + "/" + os.getenv("STORAGE_PLOT_PLOT_DIR")))
+        self.directories.append(
+            Path(path_appendix + "/" + os.getenv("STORAGE_PLOT") + "/" + os.getenv("STORAGE_PLOT_SCENES_DIR")))
+        self.directories.append(
+            Path(path_appendix + "/" + os.getenv("STORAGE_PLOT") + "/" + os.getenv("STORAGE_PLOT_CHARACTERS_DIR")))
+        self.directories.append(
+            Path(path_appendix + "/" + os.getenv("STORAGE_PLOT") + "/" + os.getenv("STORAGE_PLOT_SETUP_INFO_DIR")))
 
 
     def clean(self):
