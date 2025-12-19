@@ -35,7 +35,7 @@ max_characters_for_the_final_story: 1500
 """
 Output:
 """
-tory Name: The Last Purr of Blackthorn Manor
+Story Name: The Last Purr of Blackthorn Manor
 
 Story outline:
 1. Introduction:

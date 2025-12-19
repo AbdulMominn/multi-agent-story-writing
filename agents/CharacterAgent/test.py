@@ -23,9 +23,9 @@ def main():
     start_ollama_model()
 
     # Create the agent
-    agent = CharacterAgent()  # uses .env values automatically
+    agent = CharacterAgent(path_appendix="../../")  # uses .env values automatically
 
-    Cleaner().clean()
+#    Cleaner().clean()
 
     # Define the story/character parameters
     params = RequestParameters(

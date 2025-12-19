@@ -8,9 +8,9 @@ from agents.Base import Agent, RequestParameters
 class CharacterAgent(Agent):
     def __init__(self, storage_path=os.getenv("STORAGE_CHARACTER"),
                  engineering_path=os.getenv("ENGINEERING_CHARACTER"),
-                 path_appendix="../.."):
-        self.storage_path = Path(path_appendix + "/" + storage_path)
-        self.engineering_path = Path(path_appendix + "/" + engineering_path)
+                 path_appendix=""):
+        self.storage_path = Path(path_appendix + storage_path)
+        self.engineering_path = Path(path_appendix + engineering_path)
 
         self.paths_file = self.storage_path / "paths.txt"
 
@@ -72,7 +72,7 @@ class CharacterAgent(Agent):
 
 
         # Extract character name from "Text: [name]"
-        name_line = next((line for line in output_text.splitlines() if line.startswith("Name:")), None)
+        name_line = next((line for line in output_text.splitlines() if "Name:" in line), None)
 
         if not name_line:
             raise ValueError("Character name not found in text")
@@ -100,6 +100,10 @@ class CharacterAgent(Agent):
 
         # Append path to paths.txt
         with open(self.paths_file, "a", encoding="utf-8") as f:
-            f.write(f"{filename}={file_path}\n")
+            # Remove the appendix prefix
+            if str(file_path).startswith(self.path_appendix):
+                original_path = Path(str(file_path)[len(self.path_appendix):])
+
+            f.write(f"{filename}={original_path}\n")
 
         return file_path

@@ -7,15 +7,16 @@ from agents.Base import Agent, RequestParameters
 
 class SceneAgent(Agent):
     def __init__(self, storage_path=os.getenv("STORAGE_SCENE"),
-                 engineering_path=os.getenv("ENGINEERING_SCENE")):
+                 engineering_path=os.getenv("ENGINEERING_SCENE"),
+                 path_appendix = ""):
         if storage_path is None:
             storage_path = "memory/SceneAgent/scene"
         if engineering_path is None:
             engineering_path = "memory/SceneAgent/engineering/CreateScene_prompt.txt"
 
         # Set up storage path for saving scene outputs
-        self.storage_path = Path(storage_path)
-        self.engineering_path = Path(engineering_path)
+        self.storage_path = Path(path_appendix + storage_path)
+        self.engineering_path = Path(path_appendix + engineering_path)
 
         # File to keep track of all saved scene paths
         self.paths_file = self.storage_path / "paths.txt"
@@ -115,6 +116,10 @@ class SceneAgent(Agent):
 
         # Append the file path to paths.txt for tracking
         with open(self.paths_file, "a", encoding="utf-8") as f:
-            f.write(f"{filename}={file_path}\n")
+            # Remove the appendix prefix
+            if str(file_path).startswith(self.path_appendix):
+                original_path = Path(str(file_path)[len(self.path_appendix):])
+
+            f.write(f"{filename}={original_path}\n")
 
         return file_path

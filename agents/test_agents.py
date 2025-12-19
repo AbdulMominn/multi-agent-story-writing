@@ -66,7 +66,7 @@ def test_scene_agent():
 
     # Initialize and test Scene Agent
     try:
-        scene_agent = SceneAgent()
+        scene_agent = SceneAgent(path_appendix="../")
         scene_agent.generate(parameters, scene_input, mode="scene")
         print("\n✅ Scene Agent test PASSED!")
         print(f"Check output in: {scene_agent.storage_path}")
@@ -132,7 +132,7 @@ def test_editor_agent():
 
     # Initialize and test Editor Agent
     try:
-        editor_agent = EditorAgent()
+        editor_agent = EditorAgent(paths_appendix="../../")
         editor_agent.generate(parameters, editor_input, mode="edit")
         print("\n✅ Editor Agent test PASSED!")
         print(f"Check output in: {editor_agent.storage_path}")

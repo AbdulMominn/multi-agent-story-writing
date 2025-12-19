@@ -1,0 +1,12 @@
+Mara Vey=memory/PlotAgent/plot/characters/paths.txt
+Elias Voss=memory/PlotAgent/plot/characters/paths.txt
+Mara Vey=memory/PlotAgent/plot/characters/paths.txt
+Elias Voss=memory/PlotAgent/plot/characters/paths.txt
+Lira Kael=memory/PlotAgent/plot/characters/paths.txt
+Dr. Hargrove=memory/PlotAgent/plot/characters/paths.txt
+Chief Elias Hargrove (former student, now law enforcement)=memory/PlotAgent/plot/characters/paths.txt
+Daniel=memory/PlotAgent/plot/characters/paths.txt
+The chief’s daughter=memory/PlotAgent/plot/characters/paths.txt
+The Thing (Resonance)=memory/PlotAgent/plot/characters/paths.txt
+Silas Crowe=memory/PlotAgent/plot/characters/paths.txt
+Daniel=memory/PlotAgent/plot/characters/paths.txt
