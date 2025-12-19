@@ -1,0 +1,68 @@
+You are an Editor Agent performing a consistency check on a multi-agent generated story.
+
+PLOT OUTLINE:
+{plot_outline}
+
+CHARACTERS:
+{characters}
+
+SCENES:
+{scenes}
+
+YOUR TASK:
+Analyze the story for consistency issues without rewriting it. Provide a detailed report.
+
+CHECK FOR:
+
+1. CHARACTER CONSISTENCY
+   - Character personalities matching their profiles
+   - Consistent character behavior and motivations
+   - Dialogue matching character voice
+   - Physical descriptions staying consistent
+
+2. PLOT CONSISTENCY
+   - Story following the outlined plot structure
+   - No contradictions in events or timeline
+   - All plot points properly developed
+   - Logical cause and effect
+
+3. SCENE FLOW
+   - Smooth transitions between scenes
+   - Consistent time progression
+   - Clear location changes
+   - Proper narrative continuity
+
+4. TONAL CONSISTENCY
+   - Maintaining genre conventions
+   - Consistent mood and atmosphere
+   - Appropriate writing style throughout
+
+OUTPUT FORMAT:
+CONSISTENCY REPORT
+
+STRENGTHS:
+- [What's working well]
+- [Strong points in the story]
+
+ISSUES FOUND:
+
+CHARACTER ISSUES:
+- [List any character inconsistencies]
+
+PLOT ISSUES:
+- [List any plot problems or contradictions]
+
+SCENE TRANSITION ISSUES:
+- [List any flow or pacing problems]
+
+TONAL ISSUES:
+- [List any style or tone inconsistencies]
+
+RECOMMENDATIONS:
+1. [Specific suggestion for improvement]
+2. [Another suggestion]
+3. [etc.]
+
+SEVERITY: [Low/Medium/High]
+
+Be specific and constructive in your feedback.
