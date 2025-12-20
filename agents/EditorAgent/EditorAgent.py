@@ -1,9 +1,11 @@
+import time
+
 import ollama
 import os
 import json
 from pathlib import Path
 from agents.Base import Agent, RequestParameters
-
+from agents.helpers.Tracer import AgentTracer
 
 
 class EditorAgent(Agent):
@@ -26,6 +28,13 @@ class EditorAgent(Agent):
 
         # Create storage directory if it doesn't exist
         Path(self.storage_path).mkdir(parents=True, exist_ok=True)
+
+        self.tracer = AgentTracer()
+
+    def save_trace(self):
+        with open(self.storage_path / "trace.json", "w") as f:
+            json.dump(self.tracer.get_trace(), f, indent=2)
+
 
     def generate(self, parameters: RequestParameters, llm_input, mode="edit"):
         """
@@ -90,10 +99,27 @@ class EditorAgent(Agent):
         prompt = prompt.replace("{scenes}", scenes)
 
         # Call the LLM to perform editing and refinement
-        response = ollama.generate(model=parameters.model_name, prompt=prompt)
+        start_time = time.time()
+        output_chunks = []
+        # response = ollama.generate(model=parameters.model_name, prompt=prompt)
+
+        for chunk in ollama.generate(
+                model=parameters.model_name,
+                prompt=prompt,
+                stream=True
+        ):
+            text = chunk.get("response", "")
+            print(text, end="", flush=True)
+            output_chunks.append(text)
 
         # Extract the edited story from response
-        output_text = response.get("response", "").strip()
+        # output_text = response.get("response", "").strip()
+        output_text = "".join(output_chunks).strip()
+        end_time = time.time()
+        print(f"Scene generation took {end_time - start_time:.2f} seconds")
+
+        self.tracer.add_step(prompt=prompt, response=output_text)
+        self.save_trace()
 
         # Extract story name from the output for filename
         name_line = next((line for line in output_text.splitlines() if "Story Name:" in line), None)
@@ -138,9 +164,23 @@ class EditorAgent(Agent):
         prompt = prompt.replace("{scenes}", llm_input.get("scenes", ""))
 
         # Get consistency feedback from LLM
-        response = ollama.generate(model=parameters.model_name, prompt=prompt)
+        start_time = time.time()
+        output_chunks = []
+        # response = ollama.generate(model=parameters.model_name, prompt=prompt)
+        for chunk in ollama.generate(
+                model=parameters.model_name,
+                prompt=prompt,
+                stream=True
+        ):
+            text = chunk.get("response", "")
+            print(text, end="", flush=True)
+            output_chunks.append(text)
 
-        feedback = response.get("response", "").strip()
+        feedback = "".join(output_chunks).strip()
+        end_time = time.time()
+        print(f"Check Consistency took {end_time - start_time:.2f} seconds")
+        self.tracer.add_step(prompt=prompt, response=feedback)
+        self.save_trace()
 
         # Save the consistency report
         self.save_output(feedback, dirpath=self.storage_path, filename="consistency_report")
