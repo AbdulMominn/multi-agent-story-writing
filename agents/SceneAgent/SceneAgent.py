@@ -1,9 +1,19 @@
+import time
+from dataclasses import dataclass
+from typing import List
+
 import ollama
 import os
 import json
 from pathlib import Path
 from agents.Base import Agent, RequestParameters
+from agents.helpers.Tracer import AgentTracer
 
+
+
+    # ---------------------------
+    # Scene Agent
+    # ---------------------------
 
 class SceneAgent(Agent):
     def __init__(self, storage_path=os.getenv("STORAGE_SCENE"),
@@ -24,6 +34,12 @@ class SceneAgent(Agent):
         super().__init__(self.storage_path, self.engineering_path)
         # Create storage directory if it doesn't exist
         Path(self.storage_path).mkdir(parents=True, exist_ok=True)
+
+        self.tracer = AgentTracer()
+
+    def save_trace(self):
+        with open(self.storage_path / "trace.json", "w") as f:
+           json.dump(self.tracer.get_trace(), f, indent=2)
 
     def generate(self, parameters: RequestParameters, llm_input, mode="scene"):
         """
@@ -76,10 +92,28 @@ class SceneAgent(Agent):
         prompt = prompt.replace("{characters}", characters)
 
         # Call the LLM to generate scenes
-        response = ollama.generate(model=parameters.model_name, prompt=prompt)
+        start_time = time.time()
+        output_chunks = []
+        # response = ollama.generate(model=parameters.model_name, prompt=prompt)
+
+        for chunk in ollama.generate(
+                model=parameters.model_name,
+                prompt=prompt,
+                stream=True
+        ):
+            text = chunk.get("response", "")
+            print(text, end="", flush=True)
+            output_chunks.append(text)
+
 
         # Extract the generated text from response
-        output_text = response.get("response", "").strip()
+        # output_text = response.get("response", "").strip()
+        output_text = "".join(output_chunks).strip()
+        end_time = time.time()
+        print(f"Scene generation took {end_time - start_time:.2f} seconds")
+
+        self.tracer.add_step(prompt=prompt, response=output_text)
+        self.save_trace()
 
         # Extract story name from the output for filename
         name_line = next((line for line in output_text.splitlines() if "Story Name:" in line), None)

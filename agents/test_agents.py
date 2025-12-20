@@ -5,9 +5,9 @@ Run this to verify your agents work correctly before the full demo
 
 import os
 from pathlib import Path
-from agents.SceneAgent.SceneAgent import SceneAgent
-from agents.EditorAgent.EditorAgent import EditorAgent
-from agents.Base import RequestParameters
+from SceneAgent.SceneAgent import SceneAgent
+from EditorAgent.EditorAgent import EditorAgent
+from Base import RequestParameters
 
 
 
