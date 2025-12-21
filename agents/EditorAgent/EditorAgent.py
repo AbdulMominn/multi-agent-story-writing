@@ -33,44 +33,31 @@ class EditorAgent(Agent):
         with open(self.storage_path / "trace.json", "w") as f:
             json.dump(self.tracer.get_trace(), f, indent=2)
 
-    # =========================================================
-    # CHANGE 1: Editor now retrieves plot, scenes, characters
-    #           automatically from filesystem
-    # =========================================================
+
     def _load_plot_outline(self):
-        # First, try to load from the plot directory
-        plot_dir = self.path_appendix / Path(os.getenv("STORAGE_PLOT") + "/plot")
+        plot_base = self.path_appendix / Path(os.getenv("STORAGE_PLOT", "memory/PlotAgent/plot"))
 
-        # Check for plot files in the plot directory
-        plot_files = list(plot_dir.glob("*.txt"))
+        print(f"\n🔍 Looking for plot in: {plot_base}")
+        plot_subdir = plot_base / "plot"
 
-        # If not found, try looking in the plot/plot subdirectory
-        if not plot_files:
-            plot_subdir = plot_dir / "plot"
-            if plot_subdir.exists():
-                plot_files = list(plot_subdir.glob("*.txt"))
 
-        # If still not found, look for paths.txt to find the plot file
-        if not plot_files:
-            plot_paths_file = plot_dir / "paths.txt"
-            if plot_paths_file.exists():
-                with open(plot_paths_file, "r", encoding="utf-8") as f:
-                    lines = [l.strip() for l in f if l.strip()]
-                    for line in lines:
-                        if "=" in line:
-                            filename, path = line.split("=", 1)
-                            plot_path = self.path_appendix / Path(path)
-                            if plot_path.exists():
-                                with open(plot_path, "r", encoding="utf-8") as pf:
-                                    return pf.read()
+        paths_file = plot_subdir / "paths.txt"
+        if paths_file.exists():
+            print(f"✓ Reading from paths.txt: {paths_file}")
+            with open(paths_file, "r", encoding="utf-8") as f:
+                lines = [l.strip() for l in f if l.strip()]
+                for line in lines:
+                    if "=" in line:
+                        filename, path = line.split("=", 1)
+                        plot_path = self.path_appendix / Path(path)
+                        print(f"✓ Attempting to read: {plot_path}")
+                        if plot_path.exists():
+                            with open(plot_path, "r", encoding="utf-8") as pf:
+                                content = pf.read()
+                                print(f"✓ Plot content loaded: {len(content)} chars")
+                                return content
 
-        # If we found plot files, read the first one
-        if plot_files:
-            with open(plot_files[0], "r", encoding="utf-8") as f:
-                return f.read()
-
-        # If we still don't have a plot, create a placeholder or raise error
-        raise FileNotFoundError(f"No plot file found for EditorAgent. Looked in: {plot_dir}")
+        raise FileNotFoundError(f"No plot file found in {plot_base} or {plot_subdir}")
 
     def _load_scenes(self):
         scene_paths_file = self.path_appendix / Path(
@@ -90,40 +77,32 @@ class EditorAgent(Agent):
 
         return "\n\n".join(scenes)
 
-
-
-    # =========================================================
-    # CHANGE 2: Character compression to reduce token usage
-    # =========================================================
-    def _compress_character(self, text: str) -> str:
-        lines = [l.strip() for l in text.splitlines() if l.strip()]
-        summary = []
-
-        for line in lines:
-            if any(key in line.lower() for key in [
-                "name", "role", "traits", "motivation",
-                "dialogue", "fear", "boundary", "arc"
-            ]):
-                summary.append(line)
-
-        return "\n".join(summary[:8])
-
     def _load_characters(self):
-        char_dir = self.path_appendix / Path(
-            os.getenv("STORAGE_CHARACTER") + "/characters"
-        )
-        char_files = list(char_dir.glob("*.txt"))
+        char_base = self.path_appendix / Path(os.getenv("STORAGE_CHARACTER"))
+
+        # Try method 1: Direct files
+        char_files = list((char_base / "characters").glob("*.txt"))
+
+        # Try method 2: paths.txt
+        if not char_files:
+            paths_file = char_base / "paths.txt"
+            if paths_file.exists():
+                print(f"Reading from paths.txt: {paths_file}")
+                with open(paths_file, "r", encoding="utf-8") as f:
+                    for line in f:
+                        if "=" in line:
+                            _, path = line.strip().split("=", 1)
+                            char_files.append(self.path_appendix / Path(path))
 
         summaries = []
         for file in char_files:
+            print(f"Reading character: {file}")
             with open(file, "r", encoding="utf-8") as f:
-                summaries.append(self._compress_character(f.read()))
+                summaries.append(f.read())
 
         return "\n\n".join(summaries)
 
-    # =========================================================
-    # MAIN ENTRY
-    # =========================================================
+
     def generate(self, parameters: RequestParameters, llm_input="", mode="edit"):
         if mode == "edit":
             return self.edit_story(parameters)
@@ -146,9 +125,6 @@ class EditorAgent(Agent):
             "target_length": parameters.length
         }
 
-        # =========================================================
-        # CHANGE 3: Safe, deterministic prompt assembly
-        # =========================================================
         prompt = template
         prompt = prompt.replace("{user_request}", json.dumps(request_dict, indent=2))
         prompt = prompt.replace("{plot_outline}", self._load_plot_outline())
@@ -161,7 +137,10 @@ class EditorAgent(Agent):
         for chunk in ollama.generate(
             model=parameters.model_name,
             prompt=prompt,
-            stream=True
+            stream=True,
+            options={
+                "num_predict": 3000
+            }
         ):
             text = chunk.get("response", "")
             print(text, end="", flush=True)

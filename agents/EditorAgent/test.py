@@ -138,10 +138,10 @@ def main():
 
     # Define the story/character parameters
     params = RequestParameters(
-        genre=["horror", "Thriller"],
-        tone=["unsettling"],
+        genre=["Fantasy"],
+        tone=["fun"],
         writing_style="easy to understand",
-        main_idea="A story about 6 friends who went to find out if the skin freak was real or not which lead them to their death and only one survives in the end"
+        main_idea=" A bumbling, perpetually hungry mage named Biscuit the Third stumbles into a village after accidentally turning his own cloak into a sentient"
     )
 
     # Generate the character
