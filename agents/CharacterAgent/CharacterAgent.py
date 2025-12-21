@@ -1,3 +1,4 @@
+import re
 import time
 
 import ollama
@@ -127,6 +128,10 @@ class CharacterAgent(Agent):
 
         # Create the filename
         file = f"{filename.replace(' ', '_')}.txt"
+        file = file.strip()
+        file = re.sub(r'[\\/:*?"<>|]', '', file)  # remove invalid Windows chars
+        file = re.sub(r'\s+', '_', file)  # spaces -> underscores
+        file = file.rstrip('. ')
 
         file_path = dirpath / file
 

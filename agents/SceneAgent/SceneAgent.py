@@ -1,3 +1,4 @@
+import re
 import time
 from dataclasses import dataclass
 from typing import List
@@ -259,6 +260,10 @@ class SceneAgent(Agent):
 
         # Create filename with underscores instead of spaces
         file = f"{filename.replace(' ', '_')}.txt"
+        file = file.strip()
+        file = re.sub(r'[\\/:*?"<>|]', '', file)  # remove invalid Windows chars
+        file = re.sub(r'\s+', '_', file)  # spaces -> underscores
+        file = file.rstrip('. ')
         file_path = dirpath / file
 
         # Write the scene content to file

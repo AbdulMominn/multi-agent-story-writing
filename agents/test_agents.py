@@ -132,10 +132,10 @@ def test_editor_agent():
 
     # Initialize and test Editor Agent
     try:
-        #editor_agent = EditorAgent(paths_appendix="../../")
-        #editor_agent.generate(parameters, editor_input, mode="edit")
-        #print("\n✅ Editor Agent test PASSED!")
-        #print(f"Check output in: {editor_agent.storage_path}")
+        editor_agent = EditorAgent(paths_appendix="../../")
+        editor_agent.generate(parameters, editor_input, mode="edit")
+        print("\n✅ Editor Agent test PASSED!")
+        print(f"Check output in: {editor_agent.storage_path}")
         return True
     except Exception as e:
         print(f"\n❌ Editor Agent test FAILED: {e}")
