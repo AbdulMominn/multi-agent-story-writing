@@ -15,7 +15,9 @@ class PlotAgent(Agent):
         self.storage_path = Path(path_appendix + storage_path)
         self.engineering_path = Path(path_appendix + engineering_path)
 
-        super().__init__(self.storage_path, self.engineering_path)
+        self.path_appendix = path_appendix
+
+        super().__init__(self.storage_path, self.engineering_path, self.path_appendix)
         Path(self.storage_path).mkdir(parents=True, exist_ok=True)
 
 
@@ -71,7 +73,7 @@ class PlotAgent(Agent):
         response = ollama.generate(model=parameters.model_name, prompt=prompt)
 
         output_text = response.get("response", "").strip()
-        print(output_text)
+        #print(output_text)
 
         time.sleep(5)
 
@@ -124,7 +126,7 @@ class PlotAgent(Agent):
         response = ollama.generate(model=parameters.model_name, prompt=prompt_get)
 
         output_text_get = response.get("response", "").strip()
-        print(output_text_get)
+        #print(output_text_get)
 
 
 
@@ -145,7 +147,7 @@ class PlotAgent(Agent):
         response = ollama.generate(model=parameters.model_name, prompt=prompt_check)
 
         output_text_check = response.get("response", "").strip()
-        print(output_text_check)
+        #print(output_text_check)
 
         time.sleep(5)
 
@@ -160,18 +162,19 @@ class PlotAgent(Agent):
         # Add the info provided by user to the prompt
         prompt_describe = template_describe.replace("{plot}", plot)
 
+        print()
+        print("Plot Agent: Generating character descriptions...")
+
         for line in characters:
-            print()
-            print("Plot Agent: Generating character description...")
-            print(line)
-            print()
+            #print(line)
+            #print()
 
             prompt_describe_loop = prompt_describe.replace("{character}", line)
 
             response_describe = ollama.generate(model=parameters.model_name, prompt=prompt_describe_loop)
 
             output_text_describe = response_describe.get("response", "").strip()
-            print(output_text_describe)
+            #print(output_text_describe)
 
             time.sleep(5)
 
@@ -258,7 +261,7 @@ class PlotAgent(Agent):
         response = ollama.generate(model=parameters.model_name, prompt=prompt_find)
 
         output_text_find = response.get("response", "").strip()
-        print(output_text_find)
+        #print(output_text_find)
 
         time.sleep(5)
 
@@ -283,14 +286,14 @@ class PlotAgent(Agent):
         prompt = prompt.replace("{plot}", plot)
 
         for line in scenes:
-            print()
-            print(line)
+            #print()
+            #print(line)
             prompt_loop = prompt.replace("{scene}", line)
 
             response = ollama.generate(model=parameters.model_name, prompt=prompt_loop)
 
             output_text = response.get("response", "").strip()
-            print(output_text)
+            #print(output_text)
 
             time.sleep(5)
 
@@ -324,13 +327,21 @@ class PlotAgent(Agent):
         with open(file_path, "w", encoding="utf-8") as f:
             f.write(output)
 
+            f.flush()  # flush Python internal buffer
+            os.fsync(f.fileno())
+
         paths_file = Path(dirpath / "paths.txt")
         # Append path to paths.txt
         with open(paths_file, "a", encoding="utf-8") as f:
             # Remove the appendix prefix
             if str(file_path).startswith(self.path_appendix):
                 original_path = Path(str(file_path)[len(self.path_appendix):])
+            else:
+                original_path = file_path
 
             f.write(f"{filename}={original_path}\n")
+
+            f.flush()  # flush Python internal buffer
+            os.fsync(f.fileno())
 
         return file_path

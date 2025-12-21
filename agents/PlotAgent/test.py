@@ -7,10 +7,6 @@ def main():
     dotenv_path = Path(__file__).resolve().parents[2] / ".env"
     load_dotenv(dotenv_path)
 
-    # Add project root to sys.path if needed
-    import sys
-    sys.path.append(str(Path('.').resolve()))
-
     # Import your agent and request parameters
     from agents.PlotAgent import PlotAgent
     from agents.Base import RequestParameters

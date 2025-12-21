@@ -1,9 +1,0 @@
-Kael=memory/PlotAgent/plot/characters/Kael.txt
-Kael’s mother=memory/PlotAgent/plot/characters/Kael’s_mother.txt
-The elder gulls=memory/PlotAgent/plot/characters/The_elder_gulls.txt
-The Flock=memory/PlotAgent/plot/characters/The_Flock.txt
-The Sailor=memory/PlotAgent/plot/characters/The_Sailor.txt
-Tomas=memory/PlotAgent/plot/characters/Tomas.txt
-The villagers=memory/PlotAgent/plot/characters/The_villagers.txt
-The Storm Spirits=memory/PlotAgent/plot/characters/The_Storm_Spirits.txt
-Kael=memory/PlotAgent/plot/characters/Kael.txt

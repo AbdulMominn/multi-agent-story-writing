@@ -22,10 +22,12 @@ class EditorAgent(Agent):
         self.storage_path = Path(paths_appendix + storage_path)
         self.engineering_path = Path(paths_appendix + engineering_path)
 
+        self.path_appendix = paths_appendix
+
         # keeping track of all the saved files
         self.paths_file = self.storage_path / "paths.txt"
 
-        super().__init__(self.storage_path, self.engineering_path)
+        super().__init__(self.storage_path, self.engineering_path, self.path_appendix)
 
         # Create storage directory if it doesn't exist
         Path(self.storage_path).mkdir(parents=True, exist_ok=True)
@@ -217,6 +219,8 @@ class EditorAgent(Agent):
             # Remove the appendix prefix
             if str(file_path).startswith(self.path_appendix):
                 original_path = Path(str(file_path)[len(self.path_appendix):])
+            else:
+                original_path = file_path
 
             f.write(f"{filename}={original_path}\n")
 

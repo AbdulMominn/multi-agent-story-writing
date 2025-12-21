@@ -37,7 +37,7 @@ class SceneAgent(Agent):
         self.paths_file = self.storage_path / "paths.txt"
 
         # Initialize parent Agent class
-        super().__init__(self.storage_path, self.engineering_path)
+        super().__init__(self.storage_path, self.engineering_path, self.path_appendix)
         # Create storage directory if it doesn't exist
         Path(self.storage_path).mkdir(parents=True, exist_ok=True)
 
@@ -65,9 +65,12 @@ class SceneAgent(Agent):
 
 
     def scene_loop(self, parameters: RequestParameters):
+        print()
+        print("Scene Agent: Generating the scenes...")
+
         # Get the Characters Sheet
         path_char = self.path_appendix / Path(
-            os.getenv("STORAGE_PLOT") + os.getenv("STORAGE_PLOT_CHARACTERS_DIR") + "/paths.txt")
+            os.getenv("STORAGE_CHARACTER") + "/paths.txt")
         with open(path_char, "r", encoding="utf-8") as f:
             character_sheet = f.read()
 
@@ -110,8 +113,6 @@ class SceneAgent(Agent):
             scene_outline: The plain text about scene outline
             characters: The character info about all the characters needed for the scene
         """
-        print()
-        print("Scene Agent: Generating the scenes...")
 
         # Load the prompt template from file
         with open(self.engineering_path, "r", encoding="utf-8") as f:
@@ -159,13 +160,15 @@ class SceneAgent(Agent):
         self.save_trace()
 
         # Extract story name from the output for filename
-        name_line = next((line for line in output_text.splitlines() if "Story Name:" in line), None)
+        name_line = next((line for line in output_text.splitlines() if "Scene" in line), None)
 
         if not name_line:
             # Fallback filename if Story Name not found
             story_name = "generated_scenes"
         else:
-            story_name = name_line.replace("Story Name:", "").strip()
+            story_name = name_line.strip()
+
+        time.sleep(5)
 
         # Save the generated scenes
         self.save_output(output_text, dirpath=self.storage_path, filename=f"{story_name}_scenes")
@@ -273,9 +276,13 @@ class SceneAgent(Agent):
         # Append the file path to paths.txt for tracking
         with open(self.paths_file, "a", encoding="utf-8") as f:
             # Remove the appendix prefix
-            if str(file_path).startswith(self.path_appendix):
-                original_path = Path(str(file_path)[len(self.path_appendix):])
+            if str(file_path).startswith(str(self.path_appendix)):
+                original_path = Path(str(file_path)[len(str(self.path_appendix)):])
+            else:
+                original_path = file_path
 
             f.write(f"{filename}={original_path}\n")
+
+        time.sleep(5)
 
         return file_path

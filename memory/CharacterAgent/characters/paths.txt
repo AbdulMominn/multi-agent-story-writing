@@ -1,9 +1,0 @@
-Kael=memory/CharacterAgent/characters/Kael.txt
-Maris=memory/CharacterAgent/characters/Maris.txt
-The Elder Gulls=memory/CharacterAgent/characters/The_Elder_Gulls.txt
-The Flock=memory/CharacterAgent/characters/The_Flock.txt
-Elias Marrow=memory/CharacterAgent/characters/Elias_Marrow.txt
-Tomas=memory/CharacterAgent/characters/Tomas.txt
-The Elder Gull (Matriarch)=memory/CharacterAgent/characters/The_Elder_Gull_(Matriarch).txt
-The Storm Spirits=memory/CharacterAgent/characters/The_Storm_Spirits.txt
-Kael=memory/CharacterAgent/characters/Kael.txt

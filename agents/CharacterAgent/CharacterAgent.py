@@ -15,9 +15,11 @@ class CharacterAgent(Agent):
         self.storage_path = Path(path_appendix + storage_path)
         self.engineering_path = Path(path_appendix + engineering_path)
 
+        self.path_appendix = path_appendix
+
         self.paths_file = self.storage_path / "paths.txt"
 
-        super().__init__(self.storage_path, self.engineering_path)
+        super().__init__(self.storage_path, self.engineering_path, self.path_appendix)
         Path(self.storage_path).mkdir(parents=True, exist_ok=True)
 
 
@@ -39,6 +41,10 @@ class CharacterAgent(Agent):
 
 
     def character_loop(self, parameters: RequestParameters):
+
+        print()
+        print("Character Agent: Generating characters...")
+
         # Add the plot
         path_plot = self.path_appendix / Path(os.getenv("STORAGE_PLOT") + os.getenv("STORAGE_PLOT_PLOT_DIR") + "/paths.txt")
         with open(path_plot, "r", encoding="utf-8") as f:
@@ -73,9 +79,6 @@ class CharacterAgent(Agent):
         Generates the character and saves them
         """
 
-        print()
-        print("Character Agent: Generating the character.")
-
         # Load the prompt template
         with open(self.engineering_path, "r", encoding="utf-8") as f:
             template = f.read()
@@ -97,7 +100,7 @@ class CharacterAgent(Agent):
 
         prompt = prompt.replace("{plot}", plot)
 
-        print(prompt)
+        #print(prompt)
 
 
 
@@ -144,6 +147,8 @@ class CharacterAgent(Agent):
             # Remove the appendix prefix
             if str(file_path).startswith(self.path_appendix):
                 original_path = Path(str(file_path)[len(self.path_appendix):])
+            else:
+                original_path = file_path
 
             f.write(f"{filename}={original_path}\n")
 

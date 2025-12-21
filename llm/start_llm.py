@@ -1,5 +1,7 @@
 import subprocess
 import time
+import warnings
+
 import requests
 
 def start_ollama_model(model_name="ministral-3:8b"):
@@ -25,7 +27,7 @@ def ensure_ollama_running():
             return
         except requests.exceptions.ConnectionError:
             time.sleep(1)
-    print("Failed to start ollama on port 11434.")
+    warnings.warn("Failed to start ollama on port 11434.")
 
 def ensure_ollama_model_installed(model_name: str):
     # Get the models list
@@ -34,7 +36,7 @@ def ensure_ollama_model_installed(model_name: str):
         resp.raise_for_status()
         models = resp.json().get("models", [])
     except requests.RequestException:
-        print(f"Failed to connect to Ollama api. Please make sure the model '{model_name}' is installed and running.")
+        warnings.warn(f"Failed to connect to Ollama api. Please make sure the model '{model_name}' is installed and running.")
         return
 
     # Check if the model is installed
@@ -48,6 +50,6 @@ def ensure_ollama_model_installed(model_name: str):
             subprocess.run(["ollama", "pull", model_name], check=True)
             print(f"Model '{model_name}' installed.")
         except subprocess.CalledProcessError:
-            print(f"Failed to pull model '{model_name}'.")
+            warnings.warn(f"Failed to pull model '{model_name}'.")
     else:
         print(f"Model '{model_name}' is already installed.")

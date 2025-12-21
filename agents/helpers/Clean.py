@@ -3,24 +3,23 @@ import os
 from dotenv import load_dotenv
 
 class Cleaner:
-    def __init__(self, path_appendix="../.."):
-
-        # Path to your .env file
-        dotenv_path = Path(__file__).resolve().parents[2] / ".env"
-        load_dotenv(dotenv_path)
+    def __init__(self, path_appendix=""):
 
         self.paths_file = "paths.txt"
 
         self.directories = []
         # add all the folders that need to be cleaned here
-        self.directories.append(Path(path_appendix + "/" + os.getenv("STORAGE_CHARACTER")))
-        self.directories.append(Path(path_appendix + "/" + os.getenv("STORAGE_PLOT") + "/" + os.getenv("STORAGE_PLOT_PLOT_DIR")))
+        self.directories.append(Path(path_appendix + os.getenv("STORAGE_CHARACTER")))
+
+        self.directories.append(Path(path_appendix + os.getenv("STORAGE_PLOT") + os.getenv("STORAGE_PLOT_PLOT_DIR")))
         self.directories.append(
-            Path(path_appendix + "/" + os.getenv("STORAGE_PLOT") + "/" + os.getenv("STORAGE_PLOT_SCENES_DIR")))
+            Path(path_appendix + os.getenv("STORAGE_PLOT") + os.getenv("STORAGE_PLOT_SCENES_DIR")))
         self.directories.append(
-            Path(path_appendix + "/" + os.getenv("STORAGE_PLOT") + "/" + os.getenv("STORAGE_PLOT_CHARACTERS_DIR")))
-        self.directories.append(
-            Path(path_appendix + "/" + os.getenv("STORAGE_PLOT") + "/" + os.getenv("STORAGE_PLOT_SETUP_INFO_DIR")))
+            Path(path_appendix + os.getenv("STORAGE_PLOT") + os.getenv("STORAGE_PLOT_CHARACTERS_DIR")))
+
+        self.directories.append(Path(path_appendix + os.getenv("STORAGE_SCENE")))
+
+        #self.directories.append(Path(path_appendix + os.getenv("STORAGE_EDITOR")))
 
 
     def clean(self):
