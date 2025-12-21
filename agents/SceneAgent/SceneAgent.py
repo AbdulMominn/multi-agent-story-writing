@@ -23,6 +23,10 @@ class SceneAgent(Agent):
             storage_path = "memory/SceneAgent/scene"
         if engineering_path is None:
             engineering_path = "memory/SceneAgent/engineering/CreateScene_prompt.txt"
+        if path_appendix is None:
+            path_appendix = ""
+
+        self.path_appendix = Path(path_appendix)
 
         # Set up storage path for saving scene outputs
         self.storage_path = Path(path_appendix + storage_path)
@@ -42,7 +46,7 @@ class SceneAgent(Agent):
         with open(self.storage_path / "trace.json", "w") as f:
            json.dump(self.tracer.get_trace(), f, indent=2)
 
-    def generate(self, parameters: RequestParameters, llm_input, mode="scene"):
+    def generate(self, parameters: RequestParameters, llm_input="", mode="scene"):
         """
         Main entry point for generating scenes
 
@@ -52,20 +56,61 @@ class SceneAgent(Agent):
             mode: Generation mode (default: "scene")
         """
         if mode == "scene":
-            self.generate_scene(parameters, llm_input)
+            self.scene_loop(parameters)
         else:
             raise AttributeError("Mode not supported")
 
-    def generate_scene(self, parameters: RequestParameters, llm_input):
+
+
+
+    def scene_loop(self, parameters: RequestParameters):
+        # Get the Characters Sheet
+        path_char = self.path_appendix / Path(
+            os.getenv("STORAGE_PLOT") + os.getenv("STORAGE_PLOT_CHARACTERS_DIR") + "/paths.txt")
+        with open(path_char, "r", encoding="utf-8") as f:
+            character_sheet = f.read()
+
+        # Get The Scene Outline
+        path_scene = self.path_appendix / Path(
+            os.getenv("STORAGE_PLOT") + os.getenv("STORAGE_PLOT_SCENES_DIR") + "/paths.txt")
+        with open(path_scene, "r", encoding="utf-8") as f:
+            lines = [c.strip() for c in f.read().splitlines() if c.strip()]
+
+        scene_paths = [line.split("=", 1)[1] for line in lines]
+
+        for line in scene_paths:
+            with open(self.path_appendix / Path(line), "r", encoding="utf-8") as f:
+                scene = f.read()
+
+            character_links = self.find_characters_needed(parameters, scene, character_sheet)
+            links = [c.strip() for c in character_links.splitlines() if c.strip()]
+
+            characters_info = ""
+
+            for link in links:
+                with open(self.path_appendix / Path(link), "r", encoding="utf-8") as f:
+                    character = f.read()
+
+                characters_info += character + "\n\n"
+
+            self.generate_scene(parameters, scene, characters_info)
+
+            time.sleep(5)
+
+
+
+
+    def generate_scene(self, parameters: RequestParameters, scene_outline, characters):
         """
         Generates vivid, descriptive scenes based on plot and character info
 
         Args:
             parameters: Story parameters (genre, tone, style, etc.)
-            llm_input: Dictionary with 'plot_outline' and 'characters' data
+            scene_outline: The plain text about scene outline
+            characters: The character info about all the characters needed for the scene
         """
         print()
-        print("Scene Agent: Generating the scenes.")
+        print("Scene Agent: Generating the scenes...")
 
         # Load the prompt template from file
         with open(self.engineering_path, "r", encoding="utf-8") as f:
@@ -75,9 +120,7 @@ class SceneAgent(Agent):
         request_dict = {
             "genre": parameters.genre,
             "tone": parameters.tone,
-            "writing_style": parameters.writing_style,
-            "main_idea": parameters.main_idea,
-            "target_length": parameters.length
+            "writing_style": parameters.writing_style
         }
         request_str = json.dumps(request_dict, indent=2)
 
@@ -85,11 +128,9 @@ class SceneAgent(Agent):
         prompt = template.replace("{user_request}", request_str)
 
         # Add plot outline to the prompt
-        plot_outline = llm_input.get("plot_outline", "")
-        prompt = prompt.replace("{plot_outline}", plot_outline)
+        prompt = prompt.replace("{plot_outline}", scene_outline)
 
         # Add character information to the prompt
-        characters = llm_input.get("characters", "")
         prompt = prompt.replace("{characters}", characters)
 
         # Call the LLM to generate scenes
@@ -127,6 +168,82 @@ class SceneAgent(Agent):
 
         # Save the generated scenes
         self.save_output(output_text, dirpath=self.storage_path, filename=f"{story_name}_scenes")
+
+
+
+
+
+    def find_characters_needed (self, parameters: RequestParameters, scene, characters_sheet):
+        """
+        Finds all the characters needed for the scene.
+        """
+
+        print()
+        print("Scene Agent: Finding Characters...")
+
+        prompt_find = """Make a list of Character Links that are participating in the Scene itself (not the past or future events). Do not use any formatting, only plain text. Do not add any commentary. Do not do anything else. The output should start and end with the list of Character Links, Do not say add anything before or after. Do not add any explanation or additional lines.
+        All the Character Links should be exactly and literally the ones defined in the Character Sheet. Do NOT create any new Links, do not divide/merge or change the Links in any way.
+        Formatting:
+        [Path]
+        [Path]
+        ...
+        Example Input:
+        \"\"\"
+        Scene Outline:
+        Scene 1: Introduction
+        - A lone seagull, Kael, is born on a windswept cliff overlooking a coastal village. Unlike his siblings, he fixates on the endless sky, practicing flight patterns that carry him farther than any other gull.
+        - Kael helps a shipwrecked sailor, earning the man’s gratitude and the nickname "the swift one." The elder gulls mock him, calling him "the dreamer," while his mother warns him that a gull who does not hunt will starve.
+        - Kael’s fascination with the sky grows, leading him to explore beyond the flock’s range, drawing the attention of storm spirits.
+        
+        Approximate Amount of Words for the Scene: 100
+
+        Past Events Summary (You can Ignore this):
+
+        Future Events Summary (You can ignore this as well):
+        Kael’s reckless flights draw the storm spirits’ attention, leading to his eventual rejection by the gull flock. Tomas, a young fisherman, begins following Kael’s aerial journeys, mesmerized by his freedom. Kael’s mother dies, and the flock turns against him, forcing him to seek refuge with Tomas. Tomas dreams of flying and realizes Kael is a bridge between earth and sky. During a storm, Tomas must choose whether to release Kael into the storm spirits or keep him grounded, ultimately setting him free. Months later, Tomas finds a single feather, hinting at Kael’s continued existence beyond the village. The gulls return to the cliffs, but Kael is gone, his spirit now part of the wind.        
+        \"\"\"
+        
+        Character Sheet:
+        Kael=memory/PlotAgent/plot/characters/Kael.txt
+        Kael’s mother=memory/PlotAgent/plot/characters/Kael’s_mother.txt
+        The elder gulls=memory/PlotAgent/plot/characters/The_elder_gulls.txt
+        The Flock=memory/PlotAgent/plot/characters/The_Flock.txt
+        The Sailor=memory/PlotAgent/plot/characters/The_Sailor.txt
+        Tomas=memory/PlotAgent/plot/characters/Tomas.txt
+        The villagers=memory/PlotAgent/plot/characters/The_villagers.txt
+        The Storm Spirits=memory/PlotAgent/plot/characters/The_Storm_Spirits.txt
+        Kael=memory/PlotAgent/plot/characters/Kael.txt
+        \"\"\"
+        Example Output:
+        \"\"\"
+        memory/PlotAgent/plot/characters/Kael.txt
+        memory/PlotAgent/plot/characters/Kael’s_mother.txt
+        memory/PlotAgent/plot/characters/The_elder_gulls.txt
+        memory/PlotAgent/plot/characters/The_Sailor.txt
+        memory/PlotAgent/plot/characters/The_Storm_Spirits.txt
+        \"\"\"
+        
+        Scene Outline:
+        {scene}
+                
+        Character Sheet:
+        {characters}
+        """
+
+        prompt_find = prompt_find.replace("{scene}", scene)
+        prompt_find = prompt_find.replace("{characters}", characters_sheet)
+
+        response = ollama.generate(model=parameters.model_name, prompt=prompt_find)
+
+        output_text = response.get("response", "").strip()
+        #print()
+        #print(output_text)
+
+        time.sleep(5)
+
+        return output_text
+
+
 
     def save_output(self, output, dirpath, filename):
         """

@@ -1,3 +1,5 @@
+import re
+
 import ollama
 import os
 import json
@@ -22,13 +24,15 @@ class PlotAgent(Agent):
     def generate(self, parameters: RequestParameters, llm_input = "", mode = "plot"):
         """
         Executes the method for generating requested info
-        mode: plot | get_characters
+        mode: plot | get_characters | summarize_scenes
         """
 
         if mode == "plot":
             self.generate_plot(parameters)
         elif mode == "get_characters":
-            self.get_characters(parameters, llm_input)
+            self.get_characters(parameters)
+        elif mode == "summarize_scenes":
+            self.summarize_plot(parameters)
         else:
             raise AttributeError("Mode not supported")
 
@@ -69,6 +73,8 @@ class PlotAgent(Agent):
         output_text = response.get("response", "").strip()
         print(output_text)
 
+        time.sleep(5)
+
 
 
         # Extract story name from "Text: [name]"
@@ -86,11 +92,11 @@ class PlotAgent(Agent):
 
 
 
-    def get_characters(self, parameters: RequestParameters, plot):
+    def get_characters(self, parameters: RequestParameters):
         """
         Finds the characters, summarizes them.
-        Summarizes the plot, picks the characters outline.
         """
+
         print()
         print("Plot Agent: Finding Characters...")
 
@@ -101,10 +107,17 @@ class PlotAgent(Agent):
         with open(path_get, "r", encoding="utf-8") as f:
             template_get = f.read()
 
-        request_str = plot
+        # Add the plot
+        path_plot = self.storage_path / Path(os.getenv("STORAGE_PLOT_PLOT_DIR") + "/paths.txt")
+        with open(path_plot, "r", encoding="utf-8") as f:
+            line = f.readline().strip()
 
-        # Add the info provided by user to the prompt
-        prompt_get = template_get.replace("{plot}", request_str)
+        plot_path = Path(self.path_appendix + line.split("=", 1)[1])
+
+        with open(plot_path, "r", encoding="utf-8") as f:
+            plot = f.read()
+
+        prompt_get = template_get.replace("{plot}", plot)
 
 
 
@@ -112,8 +125,6 @@ class PlotAgent(Agent):
 
         output_text_get = response.get("response", "").strip()
         print(output_text_get)
-
-        time.sleep(5)
 
 
 
@@ -136,9 +147,18 @@ class PlotAgent(Agent):
         output_text_check = response.get("response", "").strip()
         print(output_text_check)
 
+        time.sleep(5)
+
 
 
         characters = [c.strip() for c in output_text_check.splitlines() if c.strip()]
+
+        # Load the prompt template
+        with open(path_describe, "r", encoding="utf-8") as f:
+            template_describe = f.read()
+
+        # Add the info provided by user to the prompt
+        prompt_describe = template_describe.replace("{plot}", plot)
 
         for line in characters:
             print()
@@ -146,16 +166,9 @@ class PlotAgent(Agent):
             print(line)
             print()
 
-            # Load the prompt template
-            with open(path_describe, "r", encoding="utf-8") as f:
-                template_describe = f.read()
+            prompt_describe_loop = prompt_describe.replace("{character}", line)
 
-            # Add the info provided by user to the prompt
-            prompt_describe = template_describe.replace("{plot}", plot)
-
-            prompt_describe = prompt_describe.replace("{character}", line)
-
-            response_describe = ollama.generate(model=parameters.model_name, prompt=prompt_describe)
+            response_describe = ollama.generate(model=parameters.model_name, prompt=prompt_describe_loop)
 
             output_text_describe = response_describe.get("response", "").strip()
             print(output_text_describe)
@@ -177,6 +190,122 @@ class PlotAgent(Agent):
 
 
 
+    def summarize_plot(self, parameters: RequestParameters):
+        """
+        Summarizes the plot, picks the characters outline.
+        """
+
+        print()
+        print("Plot Agent: Finding Scenes...")
+
+        prompt_find = """Make a list of Scene Names based from Story Outline. Do not use any formatting, only plain text. Do not add any commentary. Do not do anything else. The output should start and end with the list of scenes, Do not say add anything before or after. Do not add any explanation or additional lines.
+        All the Scene Names should be the ones defined in the Story Outline, they are defined with the numbers. Don NOT create any new scenes, divide the scenes or change their names.
+        Formatting:
+        [Scene number]. [Scene Name]
+        [Scene number]. [Scene Name]
+        ...
+        Example Input:
+        \"\"\"
+        Story Name: The Hollow Choir
+
+        Story outline:
+        1. The Start:
+        - Some event...
+        - Some Event...
+        ...
+        2. The Adventure Begins
+        - Some event...
+        - Some Event...
+        ...
+        3. The New Friend
+        - Some event...
+        - Some Event...
+        ...
+        4. The Final Battle
+        - Some event...
+        - Some Event...
+        ...
+        Themes/Seeds for Expansion:
+        - Some idea...
+        ...
+        \"\"\"
+        Example Output:
+        \"\"\"
+        1. The Start
+        2. The Adventure Begins
+        3. The New Friend
+        4. The Final Battle
+        \"\"\"
+        
+        Story Outline:
+        {plot}
+        """
+
+        # Add the plot
+        path_plot = self.storage_path / Path(os.getenv("STORAGE_PLOT_PLOT_DIR") + "/paths.txt")
+        with open(path_plot, "r", encoding="utf-8") as f:
+            line = f.readline().strip()
+
+        plot_path = Path(self.path_appendix + line.split("=", 1)[1])
+
+        with open(plot_path, "r", encoding="utf-8") as f:
+            plot = f.read()
+
+        prompt_find = prompt_find.replace("{plot}", plot)
+
+
+
+        response = ollama.generate(model=parameters.model_name, prompt=prompt_find)
+
+        output_text_find = response.get("response", "").strip()
+        print(output_text_find)
+
+        time.sleep(5)
+
+
+
+        scenes = [c.strip() for c in output_text_find.splitlines() if c.strip()]
+
+        print()
+        print("Plot Agent: Summarizing the plot...")
+
+        path_summary = self.engineering_path / os.getenv("ENGINEERING_PLOT_SUMMARIZE_SCENES_FILE")
+
+        # Load the prompt template
+        with open(path_summary, "r", encoding="utf-8") as f:
+            template_summary = f.read()
+
+        # Convert RequestParameters to a dict and then string for the prompt
+        max_characters_for_the_final_story = str(parameters.length)
+
+        # Add the info provided by user to the prompt
+        prompt = template_summary.replace("{length}", max_characters_for_the_final_story)
+        prompt = prompt.replace("{plot}", plot)
+
+        for line in scenes:
+            print()
+            print(line)
+            prompt_loop = prompt.replace("{scene}", line)
+
+            response = ollama.generate(model=parameters.model_name, prompt=prompt_loop)
+
+            output_text = response.get("response", "").strip()
+            print(output_text)
+
+            time.sleep(5)
+
+            # Extract story name from "Text: [name]"
+            name_line = next((line for line in output_text.splitlines() if "Scene" in line), None)
+
+            if not name_line:
+                raise ValueError("Story name not found in text")
+
+            story_name = name_line.strip()
+
+            dirpath = self.storage_path / os.getenv("STORAGE_PLOT_SCENES_DIR")
+
+            self.save_output(output_text, dirpath=dirpath, filename=story_name)
+
     def save_output(self, output, dirpath, filename):
 
         print()
@@ -184,6 +313,11 @@ class PlotAgent(Agent):
 
         # Create the filename
         file = f"{filename.replace(' ', '_')}.txt"
+        file = file.strip()
+        file = re.sub(r'[\\/:*?"<>|]', '', file)  # remove invalid Windows chars
+        file = re.sub(r'\s+', '_', file)  # spaces -> underscores
+        file = file.rstrip('. ')
+
         file_path = dirpath / file
 
         # Save the character text

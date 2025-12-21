@@ -1,0 +1,5 @@
+Scene 1: Introduction=memory/PlotAgent/plot/scenes/Scene_1_Introduction.txt
+Scene 2: The Flight Beyond=memory/PlotAgent/plot/scenes/Scene_2_The_Flight_Beyond.txt
+Scene 3: The Weight of Difference=memory/PlotAgent/plot/scenes/Scene_3_The_Weight_of_Difference.txt
+Scene 4: The Storm and the Choice=memory/PlotAgent/plot/scenes/Scene_4_The_Storm_and_the_Choice.txt
+Scene 5: The Horizon’s Call=memory/PlotAgent/plot/scenes/Scene_5_The_Horizon’s_Call.txt

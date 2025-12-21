@@ -29,21 +29,15 @@ def main():
 
     # Define the story/character parameters
     params = RequestParameters(
-        genre=["sci-fi"],
-        tone=["mysterious"],
-        writing_style="professional, but easy to understand",
-        main_idea="A stranded engineer on a distant planet"
+        genre=["prose", "philosophy"],
+        tone=["philosophic"],
+        writing_style="easy to understand",
+        main_idea="A story about one little seagull that repels the nature of its kind and finds the most delight in the speed of the flight"
     )
-
-    idea = """Main Idea: Lyra Kael, a cunning and empathetic alien biologist, has been studying the planet’s ecosystem for years. She is observant, cautious, and morally driven, often putting herself in danger to protect endangered species.  
-Role in Story: Ally and occasional rival to Elias Voss. She challenges his pragmatic, logic-driven mindset with ethical considerations and creative problem-solving. She provides critical knowledge about the planet’s flora and fauna, helping the protagonist survive environmental hazards.  
-Interactions: Frequently debates with Elias over risk vs. morality, but respects Kael Veyra’s mentorship and often seeks guidance from them. Occasionally teases the protagonist to encourage growth.  
-Purpose: To highlight ethical dilemmas, introduce tension through differing approaches to survival, and assist the protagonist in learning to balance logic with empathy.  
-"""
 
     # Generate the character
     print("\nGenerating character...\n")
-    agent.generate(params, idea)
+    agent.generate(params)
 
 if __name__ == "__main__":
     main()

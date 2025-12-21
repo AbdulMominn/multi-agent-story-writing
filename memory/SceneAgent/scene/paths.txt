@@ -1,1 +1,5 @@
-** *The Vanishing Hour***_scenes=../memory/SceneAgent/scene/**_*The_Vanishing_Hour***_scenes.txt
+The Swift One_scenes=memory/SceneAgent/scene/The_Swift_One_scenes.txt
+The Flight Beyond_scenes=memory/SceneAgent/scene/The_Flight_Beyond_scenes.txt
+The Weight of Difference_scenes=memory/SceneAgent/scene/The_Weight_of_Difference_scenes.txt
+The Storm and the Choice_scenes=memory/SceneAgent/scene/The_Storm_and_the_Choice_scenes.txt
+The Horizon’s Call_scenes=memory/SceneAgent/scene/The_Horizon’s_Call_scenes.txt

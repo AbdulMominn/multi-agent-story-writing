@@ -1,3 +1,5 @@
+import time
+
 import ollama
 import os
 import json
@@ -20,7 +22,7 @@ class CharacterAgent(Agent):
 
 
 
-    def generate(self, parameters: RequestParameters, llm_input, mode="character"):
+    def generate(self, parameters: RequestParameters, llm_input="", mode="character"):
 
         """
         Executes the method for generating requested info
@@ -28,14 +30,44 @@ class CharacterAgent(Agent):
         """
 
         if mode == "character":
-            self.generate_character(parameters, llm_input)
+            self.character_loop(parameters)
         else:
             raise AttributeError("Mode not supported")
 
 
 
 
-    def generate_character(self, parameters: RequestParameters, llm_input):
+    def character_loop(self, parameters: RequestParameters):
+        # Add the plot
+        path_plot = self.path_appendix / Path(os.getenv("STORAGE_PLOT") + os.getenv("STORAGE_PLOT_PLOT_DIR") + "/paths.txt")
+        with open(path_plot, "r", encoding="utf-8") as f:
+            line = f.readline().strip()
+
+        plot_path = Path(self.path_appendix + line.split("=", 1)[1])
+
+        with open(plot_path, "r", encoding="utf-8") as f:
+            plot = f.read()
+
+        # Get The characters
+        path_char = self.path_appendix / Path(os.getenv("STORAGE_PLOT") + os.getenv("STORAGE_PLOT_CHARACTERS_DIR") + "/paths.txt")
+        with open(path_char, "r", encoding="utf-8") as f:
+            lines = [c.strip() for c in f.read().splitlines() if c.strip()]
+
+        character_paths = [line.split("=", 1)[1] for line in lines]
+
+        for line in character_paths:
+            with open(self.path_appendix / Path(line), "r", encoding="utf-8") as f:
+                character = f.read()
+
+            self.generate_character(parameters, character, plot)
+
+            time.sleep(5)
+
+
+
+
+
+    def generate_character(self, parameters: RequestParameters, character, plot):
         """
         Generates the character and saves them
         """
@@ -60,7 +92,11 @@ class CharacterAgent(Agent):
         prompt = template.replace("{user_request}", request_str)
 
         # Add the LLM input (character idea here)
-        prompt = prompt.replace("{character_idea}", llm_input)
+        prompt = prompt.replace("{character_idea}", character)
+
+        prompt = prompt.replace("{plot}", plot)
+
+        print(prompt)
 
 
 

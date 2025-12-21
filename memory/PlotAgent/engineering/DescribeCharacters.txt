@@ -22,18 +22,20 @@ STRICT OUTPUT CONSTRAINTS (MANDATORY):
 3. Standard Story Sheet Formatting:
 Character Name / Title (If the name is absent): ...
 Short Character Description: ...
+Character Role and Purpose in the Story: ...
 4. Example Output:
   - Example 1:
 """
 Character Name: Paul Neuman
 Short Character Description: A gaunt, hollow-eyed figure in a tattered 19th-century orchestra jacket, his violin bow still gripped in his skeletal hand as if mid-play. His presence is a flickering shadow in empty halls, his voice a whisper that slurs into the descending melody of Crowe’s unfinished symphony. Lira hears him first in dreams, his hollow gaze fixed on her as he warns of the music "singing back."
+Character Role and Purpose in the Story: Background character; ghostly violinist whose warning drives Lira and Mara to uncover the symphony’s danger.
 """
   - Example 2:
 """
 Character Name: Kira The Cat
 Short Character Description: A sharp-featured young woman with dark, tangled hair often half-concealing hollow, bloodshot eyes, her fingers stained with dried red marks that refuse to wash away. She wears oversized sweaters and fingerless gloves, her hands trembling as she traces musical symbols in the air, whispering fragments of Crowe’s unfinished symphony under her breath. Her voice is high and unsteady, laced with the faint, descending melody that haunts her dreams, her breath hitching when the music "speaks" to her in the empty halls.
+Character Role and Purpose in the Story: Main character; music prodigy whose connection to the symphony drives the plot and uncovers the resonance’s threat.
 """
-
 
 STORY OUTLINE START
 {plot}

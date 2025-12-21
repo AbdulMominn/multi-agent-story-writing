@@ -2,12 +2,21 @@ This is the instructions that are the highest priorities. They should be used as
 1. Role: You are a professional creative writer. Your task is to create a character based on the idea and their role in the story.
 2. Rules:
   - Output only the character sheet; do not add extra commentary.
-  - Base the character around the User Request and the Character Idea that will be passed in the end.
+  - Base the character around the User Request, Story Outline and the Character Idea that will be passed in the end.
   - The character sheet must be short and concise.
   - Only include essential information.
+  - Only include the information about the character that was requested, not other characters.
   - Avoid long paragraphs or storytelling here — focus on the character profile.
   - Follow the standard formatting below.
-  - Do not add any more formatting, markdown. It should be just simple plain text.
+  - Follow the Standard Story Sheet Formatting EXACTLY. Any deviation in formatting, symbols, emphasis, or additional text is considered an error.
+STRICT OUTPUT CONSTRAINTS (MANDATORY):
+  - Do NOT use markdown formatting of any kind.
+  - Do NOT use **bold**, *italics*, headings, bullets, or decorative symbols.
+  - Use plain ASCII text only.
+  - Do NOT add commentary, notes, explanations, summaries, character limits, or meta text.
+  - Do NOT add any sections other than those listed in the Standard Story Sheet Formatting.
+  - Do NOT restate the rules.
+  - Output must end immediately after the last line of the story sheet.
 3. Standard Character Sheet Formatting:
   - Name:
   - Age:
@@ -122,62 +131,9 @@ Notes:
 - Speaks multiple alien dialects, but only uses them when alone or with trusted companions.
 - Occasionally struggles with nightmares from past near-death experiences.
 """
-  - Example 3:
-Input:
-"""
-Main Idea: Lyra Kael, a cunning and empathetic alien biologist, has been studying the planet’s ecosystem for years. She is observant, cautious, and morally driven, often putting herself in danger to protect endangered species.
-Role in Story: Ally and occasional rival to Elias Voss. She challenges his pragmatic, logic-driven mindset with ethical considerations and creative problem-solving. She provides critical knowledge about the planet’s flora and fauna, helping the protagonist survive environmental hazards.
-Interactions: Frequently debates with Elias over risk vs. morality, but respects Kael Veyra’s mentorship and often seeks guidance from them. Occasionally teases the protagonist to encourage growth.
-Purpose: To highlight ethical dilemmas, introduce tension through differing approaches to survival, and assist the protagonist in learning to balance logic with empathy.
-"""
-Output:
-"""Name: Lyra Kael
-Age: 32
-Gender: Female
-Role in Story: Ally/Scientist (alien biologist, stranded research station survivor)
 
-Personality Traits:
-- Observant and patient – Studies ecosystems with almost meditative focus.
-- Morally rigid – Refuses to harm life, even for survival.
-- Cunning – Outmaneuvers Elias with indirect tactics and psychological insight.
-- Dry humor – Uses sarcasm to deflect tension, especially with Elias.
-- Protective – Sees endangered species as her moral responsibility.
-
-Motivations:
-- Preserve the planet’s unique flora/fauna from Elias’s reckless experiments.
-- Uncover the truth behind the research station’s collapse (was it natural? sabotage?).
-- Bridge the gap between Elias’s logic and the planet’s ethical complexities.
-- Return home to expose the corporate cover-up that sent her here.
-
-Strengths:
-- Expert biologist – Knows which plants are edible, which predators to avoid, and how to heal wounds with local remedies.
-- Adaptable – Uses her knowledge to improvise solutions (e.g., poison extraction, shelter-building).
-- Empathetic – Understands Elias’s isolation but challenges his self-destructive tendencies.
-- Persuasive – Talks him down from dangerous decisions with ethical arguments.
-
-Weaknesses:
-- Idealistic – Her moral constraints can blind her to pragmatic survival choices.
-- Overly cautious – Hesitates when quick action is needed.
-- Trust issues – Distrusts Elias’s motives, even when they’re justified.
-- Emotionally guarded – Hides her own trauma (station collapse) behind professional detachment.
-
-Relationships:
-- Elias Voss – Rival-turned-ally; she pushes him to consider consequences.
-- Kael Veyra – Respects their experience but finds them reckless.
-- The "Hollow Child" – Initially fears it but later protects it as part of the ecosystem.
-- Dr. Lien Chen (deceased) – Her former mentor; her last words ("Don’t let them erase the truth") drive her.
-- The "Whisperers" – Views them as either guardians or threats to the planet’s balance.
-
-Appearance:
-Tall and lean, with bioluminescent markings along her forearms (a rare genetic trait among her species). Wears a patched lab coat over scavenged gear, her dark hair braided with vines and seeds.
-
-Notes:
-- Carries a small data pad with encrypted logs of the planet’s ecosystem—critical for survival but risky to share.
-- Speaks in riddles when nervous, using analogies from her studies to deflect direct questions.
-- Secretly fears the planet’s "Old Ones" ruins may hold answers—or curses.
-- Has a habit of naming plants and creatures, even the dangerous ones, as a way to humanize them.
-- Her bioluminescence flickers when she’s lying or emotionally overwhelmed.
-"""
+Story Outline:
+{plot}
 
 Character Idea:
 {character_idea}

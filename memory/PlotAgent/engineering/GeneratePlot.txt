@@ -17,7 +17,6 @@ STRICT OUTPUT CONSTRAINTS (MANDATORY):
   - Do NOT add commentary, notes, explanations, summaries, character limits, or meta text.
   - Do NOT add any sections other than those listed in the Standard Story Sheet Formatting.
   - Do NOT restate the rules.
-  - Do NOT acknowledge the instructions.
   - Output must end immediately after the last line of the story sheet.
 3. Standard Story Sheet Formatting:
 Story Name: ...
