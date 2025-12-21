@@ -1,1 +1,1 @@
-The Wandering Waffle Mage=memory/PlotAgent/plot/plot/The_Wandering_Waffle_Mage.txt
+The Fox and the Starlight Pact=memory/PlotAgent/plot/plot/The_Fox_and_the_Starlight_Pact.txt

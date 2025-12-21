@@ -1,5 +1,3 @@
-Scene 1. Introduction:_scenes=memory/SceneAgent/scene/Scene_1._Introduction_scenes.txt
-Scene 2. The Quest Begins:_scenes=memory/SceneAgent/scene/Scene_2._The_Quest_Begins_scenes.txt
-Scene 3. The Dragon’s Lair:_scenes=memory/SceneAgent/scene/Scene_3._The_Dragon’s_Lair_scenes.txt
-Scene 4. The Festival Loop:_scenes=memory/SceneAgent/scene/Scene_4._The_Festival_Loop_scenes.txt
-Scene 5. The Final Boil-Off:_scenes=memory/SceneAgent/scene/Scene_5._The_Final_Boil-Off_scenes.txt
+Scene 3. The First Light:_scenes=memory/SceneAgent/scene/Scene_3._The_First_Light_scenes.txt
+Scene 1. The Whispering Grove:_scenes=memory/SceneAgent/scene/Scene_1._The_Whispering_Grove_scenes.txt
+Scene 3. The First Healing:_scenes=memory/SceneAgent/scene/Scene_3._The_First_Healing_scenes.txt

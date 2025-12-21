@@ -80,7 +80,7 @@ class SceneAgent(Agent):
         with open(path_scene, "r", encoding="utf-8") as f:
             lines = [c.strip() for c in f.read().splitlines() if c.strip()]
 
-        scene_paths = [line.split("=", 1)[1] for line in lines]
+        scene_paths = [line.split("=", 1)[1] for line in character_sheet.splitlines()]
 
         for line in scene_paths:
             with open(self.path_appendix / Path(line), "r", encoding="utf-8") as f:

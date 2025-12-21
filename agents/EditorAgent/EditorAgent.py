@@ -72,7 +72,7 @@ class EditorAgent(Agent):
         # If we still don't have a plot, create a placeholder or raise error
         raise FileNotFoundError(f"No plot file found for EditorAgent. Looked in: {plot_dir}")
 
-    def _load_scenes(self):
+    def _load_scenes(self, params: RequestParameters, mode="edit"):
         scene_paths_file = self.path_appendix / Path(
             os.getenv("STORAGE_SCENE") + "/paths.txt"
         )
@@ -82,57 +82,26 @@ class EditorAgent(Agent):
 
         scene_paths = [line.split("=", 1)[1] for line in lines]
 
-        scenes = []
         for path in scene_paths:
             print(path)
             with open(self.path_appendix / Path(path), "r", encoding="utf-8") as sf:
-                scenes.append(sf.read())
+                scene = sf.read().strip()
 
-        return "\n\n".join(scenes)
+            self.edit_story(params, self._load_plot_outline(), scene)
 
-
-
-    # =========================================================
-    # CHANGE 2: Character compression to reduce token usage
-    # =========================================================
-    def _compress_character(self, text: str) -> str:
-        lines = [l.strip() for l in text.splitlines() if l.strip()]
-        summary = []
-
-        for line in lines:
-            if any(key in line.lower() for key in [
-                "name", "role", "traits", "motivation",
-                "dialogue", "fear", "boundary", "arc"
-            ]):
-                summary.append(line)
-
-        return "\n".join(summary[:8])
-
-    def _load_characters(self):
-        char_dir = self.path_appendix / Path(
-            os.getenv("STORAGE_CHARACTER") + "/characters"
-        )
-        char_files = list(char_dir.glob("*.txt"))
-
-        summaries = []
-        for file in char_files:
-            with open(file, "r", encoding="utf-8") as f:
-                summaries.append(self._compress_character(f.read()))
-
-        return "\n\n".join(summaries)
 
     # =========================================================
     # MAIN ENTRY
     # =========================================================
     def generate(self, parameters: RequestParameters, llm_input="", mode="edit"):
         if mode == "edit":
-            return self.edit_story(parameters)
+            return self._load_scenes(parameters)
         elif mode == "consistency_check":
             return self.check_consistency(parameters)
         else:
             raise AttributeError("Mode not supported")
 
-    def edit_story(self, parameters: RequestParameters):
+    def edit_story(self, parameters: RequestParameters, plot, scene):
         print("\nEditor Agent: Editing final story.")
 
         with open(self.engineering_path, "r", encoding="utf-8") as f:
@@ -151,9 +120,8 @@ class EditorAgent(Agent):
         # =========================================================
         prompt = template
         prompt = prompt.replace("{user_request}", json.dumps(request_dict, indent=2))
-        prompt = prompt.replace("{plot_outline}", self._load_plot_outline())
-        prompt = prompt.replace("{characters}", self._load_characters())
-        prompt = prompt.replace("{scenes}", self._load_scenes())
+        prompt = prompt.replace("{plot_outline}", plot)
+        prompt = prompt.replace("{scenes}", scene)
 
         start_time = time.time()
         output_chunks = []
@@ -175,12 +143,12 @@ class EditorAgent(Agent):
         self.save_trace()
 
         name_line = next(
-            (line for line in output_text.splitlines() if "Story Name:" in line),
+            (line for line in output_text.splitlines() if "Scene" in line),
             None
         )
 
         story_name = (
-            name_line.replace("Story Name:", "").strip()
+            name_line.strip()
             if name_line else "final_story"
         )
 
@@ -193,7 +161,8 @@ class EditorAgent(Agent):
         print(f"Editor Agent: Final story saved to {file_path}")
         return file_path
 
-    def check_consistency(self, parameters: RequestParameters):
+    # Not used... But loved
+    def check_consistency(self, parameters: RequestParameters, plot, scene):
         print("\nEditor Agent: Running consistency check.")
 
         consistency_prompt_path = self.engineering_path.parent / "consistency_check_prompt.txt"
@@ -201,9 +170,8 @@ class EditorAgent(Agent):
             template = f.read()
 
         prompt = template
-        prompt = prompt.replace("{plot_outline}", self._load_plot_outline())
-        prompt = prompt.replace("{characters}", self._load_characters())
-        prompt = prompt.replace("{scenes}", self._load_scenes())
+        prompt = prompt.replace("{plot_outline}", plot)
+        prompt = prompt.replace("{scenes}", scene)
 
         output_chunks = []
         for chunk in ollama.generate(

@@ -1,5 +1,6 @@
 Scene 1: Introduction=memory/PlotAgent/plot/scenes/Scene_1_Introduction.txt
-Scene 2: The Quest Begins=memory/PlotAgent/plot/scenes/Scene_2_The_Quest_Begins.txt
-Scene 3: The Dragon’s Lair=memory/PlotAgent/plot/scenes/Scene_3_The_Dragon’s_Lair.txt
-Scene 4: The Festival Curse=memory/PlotAgent/plot/scenes/Scene_4_The_Festival_Curse.txt
-Scene 5: The Final Boil-Off=memory/PlotAgent/plot/scenes/Scene_5_The_Final_Boil-Off.txt
+Scene 2: The Pact=memory/PlotAgent/plot/scenes/Scene_2_The_Pact.txt
+Scene 3: Trials of Trust=memory/PlotAgent/plot/scenes/Scene_3_Trials_of_Trust.txt
+Scene 4: The Hunter’s Return=memory/PlotAgent/plot/scenes/Scene_4_The_Hunter’s_Return.txt
+Scene 5: The Forest’s Gift=memory/PlotAgent/plot/scenes/Scene_5_The_Forest’s_Gift.txt
+Scene 6: The Legacy=memory/PlotAgent/plot/scenes/Scene_6_The_Legacy.txt

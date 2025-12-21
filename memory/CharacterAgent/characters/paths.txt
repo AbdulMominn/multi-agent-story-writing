@@ -1,9 +1,8 @@
-Biscuit the Third=memory/CharacterAgent/characters/Biscuit_the_Third.txt
-Sir Flippy McSizzle=memory/CharacterAgent/characters/Sir_Flippy_McSizzle.txt
-The Village Elder=memory/CharacterAgent/characters/The_Village_Elder.txt
-Sir Bubblebutt the Third=memory/CharacterAgent/characters/Sir_Bubblebutt_the_Third.txt
-The Bridge Troll=memory/CharacterAgent/characters/The_Bridge_Troll.txt
-The Sentient Cauldron=memory/CharacterAgent/characters/The_Sentient_Cauldron.txt
-The Sentient Toad=memory/CharacterAgent/characters/The_Sentient_Toad.txt
-The Sentient Soufflé=memory/CharacterAgent/characters/The_Sentient_Soufflé.txt
-The Sentient Flaming Baguette=memory/CharacterAgent/characters/The_Sentient_Flaming_Baguette.txt
+Thalion=memory/CharacterAgent/characters/Thalion.txt
+Ember=memory/CharacterAgent/characters/Ember.txt
+The Villagers=memory/CharacterAgent/characters/The_Villagers.txt
+The Hunter=memory/CharacterAgent/characters/The_Hunter.txt
+The Hunter’s Son=memory/CharacterAgent/characters/The_Hunter’s_Son.txt
+The Old Gods=memory/CharacterAgent/characters/The_Old_Gods.txt
+The Trees of the Sacred Grove=memory/CharacterAgent/characters/The_Trees_of_the_Sacred_Grove.txt
+Fox (Unnamed, silver-tipped)=memory/CharacterAgent/characters/Fox_(Unnamed,_silver-tipped).txt
