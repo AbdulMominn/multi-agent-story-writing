@@ -1,0 +1,5 @@
+Scene 1: Introduction=memory/PlotAgent/plot/scenes/Scene_1_Introduction.txt
+Scene 2: The Quest Begins=memory/PlotAgent/plot/scenes/Scene_2_The_Quest_Begins.txt
+Scene 3: The Dragon’s Lair=memory/PlotAgent/plot/scenes/Scene_3_The_Dragon’s_Lair.txt
+Scene 4: The Festival Curse=memory/PlotAgent/plot/scenes/Scene_4_The_Festival_Curse.txt
+Scene 5: The Final Boil-Off=memory/PlotAgent/plot/scenes/Scene_5_The_Final_Boil-Off.txt

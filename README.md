@@ -47,7 +47,6 @@ https://docs.google.com/document/d/1LZROiWqrdolTouDdiueTyE8DrEHh5C0dOaD5z9ivmOw/
 ### Plot Agent
 
 - Generates `Plot Outline` based on the user input (`Genre`, `Tone`, `Writing Style`, and `Main Idea`).
-- `Finds and Summarizes the Characters` for the `Character Agent` to make more detailed characters.
 - `Summarizes the Past&Future` events for every Scene for the `Scene Agent` to make better scenes.
 
 ### Character Agent

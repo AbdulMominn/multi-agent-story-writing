@@ -66,7 +66,6 @@ class StoryOrchestrator:
 
         # Plot
         self.plotAgent.generate(self.params, mode="plot")
-        self.plotAgent.generate(self.params, mode="get_characters")
         self.plotAgent.generate(self.params, mode="summarize_scenes")
 
         # Characters
