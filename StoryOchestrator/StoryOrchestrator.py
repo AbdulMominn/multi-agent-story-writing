@@ -89,10 +89,17 @@ class StoryOrchestrator:
         print()
         print("Combining Final Story...")
 
-        paths_file = Path(self.path_appendix + os.getenv("STORAGE_EDITOR") + "paths.txt")
+        paths_file = Path(self.path_appendix + os.getenv("STORAGE_EDITOR") + "/paths.txt")
 
+        scenes = []
         with open(paths_file, "r", encoding="utf-8") as f:
-            scenes = [c.strip() for c in f.read().strip().splitlines() if c.strip()]
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+
+                _, path = line.split("=", 1)
+                scenes.append(path)
 
         name_line = ""
         scenes_combined = []
@@ -100,7 +107,7 @@ class StoryOrchestrator:
             with open(Path(self.path_appendix + link), "r", encoding="utf-8") as f:
                 scene = f.read().strip()
 
-            name_line = next((line for line in scene.splitlines() if "Story Name:" in line), None)
+            name_line = next((line.replace("Story Name:", "").strip() for line in scene.splitlines() if "Story Name:" in line), "Final_Story")
 
             scene = "\n".join(
                 line for line in scene.splitlines()
@@ -109,7 +116,13 @@ class StoryOrchestrator:
 
             scenes_combined.append(scene)
 
-        self.save_output(scenes_combined, Path(self.path_appendix + os.getenv("FINAL")), name_line)
+        final_story = "\n\n".join(scenes_combined)
+
+        final_path = Path(self.path_appendix + os.getenv("FINAL"))
+
+        self.save_output(final_story, final_path, name_line)
+
+        print(f"Editor Agent: Final story saved to {final_path}")
 
     def save_output(self, output, dirpath, filename):
         print()

@@ -158,7 +158,6 @@ class EditorAgent(Agent):
             filename=f"{story_name}_final"
         )
 
-        print(f"Editor Agent: Final story saved to {file_path}")
         return file_path
 
     # Not used... But loved

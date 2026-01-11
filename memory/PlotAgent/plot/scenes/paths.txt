@@ -1,6 +1,6 @@
 Scene 1: Introduction=memory/PlotAgent/plot/scenes/Scene_1_Introduction.txt
-Scene 2: The Pact=memory/PlotAgent/plot/scenes/Scene_2_The_Pact.txt
-Scene 3: Trials of Trust=memory/PlotAgent/plot/scenes/Scene_3_Trials_of_Trust.txt
-Scene 4: The Hunter’s Return=memory/PlotAgent/plot/scenes/Scene_4_The_Hunter’s_Return.txt
-Scene 5: The Forest’s Gift=memory/PlotAgent/plot/scenes/Scene_5_The_Forest’s_Gift.txt
-Scene 6: The Legacy=memory/PlotAgent/plot/scenes/Scene_6_The_Legacy.txt
+Scene 2: The First Clue=memory/PlotAgent/plot/scenes/Scene_2_The_First_Clue.txt
+Scene 3: The Veil’s Hunger=memory/PlotAgent/plot/scenes/Scene_3_The_Veil’s_Hunger.txt
+Scene 4: The Truth in the Ruins=memory/PlotAgent/plot/scenes/Scene_4_The_Truth_in_the_Ruins.txt
+Scene 5: The Choice=memory/PlotAgent/plot/scenes/Scene_5_The_Choice.txt
+Scene 6: The Cost=memory/PlotAgent/plot/scenes/Scene_6_The_Cost.txt

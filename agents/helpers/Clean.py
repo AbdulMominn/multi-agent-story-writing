@@ -21,8 +21,9 @@ class Cleaner:
 
         self.directories.append(Path(path_appendix + os.getenv("STORAGE_SCENE")))
 
-        #self.directories.append(Path(path_appendix + os.getenv("STORAGE_EDITOR")))
+        self.directories.append(Path(path_appendix + os.getenv("STORAGE_EDITOR")))
 
+        self.directories.append(Path(path_appendix + os.getenv("FINAL")))
 
     def clean(self):
         print("Cleaning up the directories...")

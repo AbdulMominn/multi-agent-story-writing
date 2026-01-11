@@ -1,3 +1,6 @@
-Scene 3. The First Light:_scenes=memory/SceneAgent/scene/Scene_3._The_First_Light_scenes.txt
-Scene 1. The Whispering Grove:_scenes=memory/SceneAgent/scene/Scene_1._The_Whispering_Grove_scenes.txt
-Scene 3. The First Healing:_scenes=memory/SceneAgent/scene/Scene_3._The_First_Healing_scenes.txt
+Scene 1. Introduction:_scenes=memory/SceneAgent/scene/Scene_1._Introduction_scenes.txt
+Scene 2. The First Clue:_scenes=memory/SceneAgent/scene/Scene_2._The_First_Clue_scenes.txt
+Scene 3. The Veil’s Hunger:_scenes=memory/SceneAgent/scene/Scene_3._The_Veil’s_Hunger_scenes.txt
+Scene 4. The Truth in the Ruins:_scenes=memory/SceneAgent/scene/Scene_4._The_Truth_in_the_Ruins_scenes.txt
+Scene 5. The Choice:_scenes=memory/SceneAgent/scene/Scene_5._The_Choice_scenes.txt
+Scene 6. The Cost:_scenes=memory/SceneAgent/scene/Scene_6._The_Cost_scenes.txt

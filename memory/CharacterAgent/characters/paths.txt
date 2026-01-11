@@ -1,8 +1,7 @@
-Thalion=memory/CharacterAgent/characters/Thalion.txt
-Ember=memory/CharacterAgent/characters/Ember.txt
-The Villagers=memory/CharacterAgent/characters/The_Villagers.txt
-The Hunter=memory/CharacterAgent/characters/The_Hunter.txt
-The Hunter’s Son=memory/CharacterAgent/characters/The_Hunter’s_Son.txt
-The Old Gods=memory/CharacterAgent/characters/The_Old_Gods.txt
-The Trees of the Sacred Grove=memory/CharacterAgent/characters/The_Trees_of_the_Sacred_Grove.txt
-Fox (Unnamed, silver-tipped)=memory/CharacterAgent/characters/Fox_(Unnamed,_silver-tipped).txt
+Kael Veyne=memory/CharacterAgent/characters/Kael_Veyne.txt
+Elara Veyne=memory/CharacterAgent/characters/Elara_Veyne.txt
+Veyne (Last Name Only)=memory/CharacterAgent/characters/Veyne_(Last_Name_Only).txt
+Harkin=memory/CharacterAgent/characters/Harkin.txt
+Veyth=memory/CharacterAgent/characters/Veyth.txt
+Master Aldric=memory/CharacterAgent/characters/Master_Aldric.txt
+The Hollow Man=memory/CharacterAgent/characters/The_Hollow_Man.txt

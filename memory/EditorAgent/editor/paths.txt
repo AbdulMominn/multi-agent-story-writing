@@ -1,2 +1,6 @@
-** *The Giggle Plague***_final=memory/EditorAgent/editor/_The_Giggle_Plague_final.txt
 **Scene 1. Introduction:**_final=memory/EditorAgent/editor/Scene_1._Introduction_final.txt
+**Scene 2. The First Clue:**_final=memory/EditorAgent/editor/Scene_2._The_First_Clue_final.txt
+**Scene 3. The Veil’s Hunger:**_final=memory/EditorAgent/editor/Scene_3._The_Veil’s_Hunger_final.txt
+**Scene 4. The Truth in the Ruins:**_final=memory/EditorAgent/editor/Scene_4._The_Truth_in_the_Ruins_final.txt
+**Scene 5. The Choice:**_final=memory/EditorAgent/editor/Scene_5._The_Choice_final.txt
+**Scene 6. The Cost:**_final=memory/EditorAgent/editor/Scene_6._The_Cost_final.txt
