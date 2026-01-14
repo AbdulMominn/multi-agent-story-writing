@@ -23,8 +23,6 @@ class CharacterAgent(Agent):
         Path(self.storage_path).mkdir(parents=True, exist_ok=True)
 
 
-
-
     def generate(self, parameters: RequestParameters, llm_input="", mode="character"):
 
         """
@@ -38,40 +36,10 @@ class CharacterAgent(Agent):
             raise AttributeError("Mode not supported")
 
 
-
-
-    def character_loop(self, parameters: RequestParameters):
-
-        print()
-        print("Character Agent: Generating characters...")
-
-        # Add the plot
-        path_plot = self.path_appendix / Path(os.getenv("STORAGE_PLOT") + os.getenv("STORAGE_PLOT_PLOT_DIR") + "/paths.txt")
-        with open(path_plot, "r", encoding="utf-8") as f:
-            line = f.readline().strip()
-
-        plot_path = Path(self.path_appendix + line.split("=", 1)[1])
-
-        with open(plot_path, "r", encoding="utf-8") as f:
-            plot = f.read()
-
-        # Get The characters
-        path_char = self.path_appendix / Path(os.getenv("STORAGE_PLOT") + os.getenv("STORAGE_PLOT_CHARACTERS_DIR") + "/paths.txt")
-        with open(path_char, "r", encoding="utf-8") as f:
-            lines = [c.strip() for c in f.read().splitlines() if c.strip()]
-
-        character_paths = [line.split("=", 1)[1] for line in lines]
-
-        for line in character_paths:
-            with open(self.path_appendix / Path(line), "r", encoding="utf-8") as f:
-                character = f.read()
-
-            self.generate_character(parameters, character, plot)
-
-            time.sleep(5)
-
-
-
+    # ---- CHANGE 1 ----
+    # Removed character_loop() entirely because PlotAgent does not create characters
+    # The method was broken and unnecessary
+    # ------------------
 
 
     def generate_character(self, parameters: RequestParameters):
@@ -137,7 +105,7 @@ class CharacterAgent(Agent):
         prompt_describe = template_describe.replace("{plot}", plot)
 
         print()
-        print("Plot Agent: Generating character descriptions...")
+        print("Character Agent: Generating character descriptions...")
 
         for line in characters:
             # print(line)
@@ -152,47 +120,40 @@ class CharacterAgent(Agent):
 
             time.sleep(5)
 
-            # Extract story name from "Text: [name]"
+            # CHANGE 2 START
+            # Extract story name from output, fallback if "Character Name:" is missing
             name_line = next((line for line in output_text_describe.splitlines() if "Character Name:" in line), None)
-
-            if not name_line:
-                raise ValueError("Story name not found in text")
-
-            character_name = name_line.replace("Character Name:", "").strip()
+            if name_line:
+                character_name = name_line.replace("Character Name:", "").strip()
+            else:
+                # fallback: take the first non-empty line as character name
+                character_name = next((line.strip() for line in output_text_describe.splitlines() if line.strip()),
+                                      "UnknownCharacter")
+            # CHANGE 2 END
 
             dirpath = self.storage_path
 
             self.save_output(output_text_describe, dirpath=dirpath, filename=character_name)
 
-
-
-
     def save_output(self, output, dirpath, filename):
-        print()
+        print("\nCharacter Agent: Saving output.")
 
-        print("Character Agent: Saving the File.")
-
-        # Create the filename
-        file = f"{filename.replace(' ', '_')}.txt"
-        file = file.strip()
-        file = re.sub(r'[\\/:*?"<>|]', '', file)  # remove invalid Windows chars
-        file = re.sub(r'\s+', '_', file)  # spaces -> underscores
-        file = file.rstrip('. ')
-
+        # FIX: only use first 20-30 chars or the character's name for filename
+        short_filename = filename.split()[0]  # or filename[:30] if no spaces
+        file = f"{short_filename.replace(' ', '_')}.txt"
+        file = re.sub(r'[\\/:*?"<>|]', '', file)
         file_path = dirpath / file
 
-        # Save the text
         with open(file_path, "w", encoding="utf-8") as f:
             f.write(output)
 
-        # Append path to paths.txt
         with open(self.paths_file, "a", encoding="utf-8") as f:
-            # Remove the appendix prefix
-            if str(file_path).startswith(self.path_appendix):
-                original_path = Path(str(file_path)[len(self.path_appendix):])
-            else:
-                original_path = file_path
-
-            f.write(f"{filename}={original_path}\n")
+            original_path = (
+                Path(str(file_path)[len(self.path_appendix):])
+                if str(file_path).startswith(self.path_appendix)
+                else file_path
+            )
+            f.write(f"{short_filename}={original_path}\n")
 
         return file_path
+
