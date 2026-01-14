@@ -1,6 +1,6 @@
-**Scene 1. Introduction:**_final=memory/EditorAgent/editor/Scene_1._Introduction_final.txt
-**Scene 2. The First Clue:**_final=memory/EditorAgent/editor/Scene_2._The_First_Clue_final.txt
-**Scene 3. The Veil’s Hunger:**_final=memory/EditorAgent/editor/Scene_3._The_Veil’s_Hunger_final.txt
-**Scene 4. The Truth in the Ruins:**_final=memory/EditorAgent/editor/Scene_4._The_Truth_in_the_Ruins_final.txt
-**Scene 5. The Choice:**_final=memory/EditorAgent/editor/Scene_5._The_Choice_final.txt
-**Scene 6. The Cost:**_final=memory/EditorAgent/editor/Scene_6._The_Cost_final.txt
+**Scene 1. The Weight of the Unspoken**_final=memory/EditorAgent/editor/Scene_1._The_Weight_of_the_Unspoken_final.txt
+final_story_final=memory/EditorAgent/editor/final_story_final.txt
+**Scene 3. The Hollow Pact:**_final=memory/EditorAgent/editor/Scene_3._The_Hollow_Pact_final.txt
+**Scene 4. The Road’s Hunger:**_final=memory/EditorAgent/editor/Scene_4._The_Road’s_Hunger_final.txt
+**Scene 5. The Truth of the Road**_final=memory/EditorAgent/editor/Scene_5._The_Truth_of_the_Road_final.txt
+**Scene 6. The Choice:**_final=memory/EditorAgent/editor/Scene_6._The_Choice_final.txt

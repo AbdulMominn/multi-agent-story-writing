@@ -1,7 +1,7 @@
-Kael Veyne=memory/CharacterAgent/characters/Kael_Veyne.txt
-Elara Veyne=memory/CharacterAgent/characters/Elara_Veyne.txt
-Veyne (Last Name Only)=memory/CharacterAgent/characters/Veyne_(Last_Name_Only).txt
-Harkin=memory/CharacterAgent/characters/Harkin.txt
 Veyth=memory/CharacterAgent/characters/Veyth.txt
-Master Aldric=memory/CharacterAgent/characters/Master_Aldric.txt
-The Hollow Man=memory/CharacterAgent/characters/The_Hollow_Man.txt
+The=memory/CharacterAgent/characters/The.txt
+Sylria=memory/CharacterAgent/characters/Sylria.txt
+The=memory/CharacterAgent/characters/The.txt
+Veyth’s=memory/CharacterAgent/characters/Veyth’s.txt
+The=memory/CharacterAgent/characters/The.txt
+The=memory/CharacterAgent/characters/The.txt

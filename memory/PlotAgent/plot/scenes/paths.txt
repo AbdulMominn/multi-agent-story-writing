@@ -1,6 +1,6 @@
 Scene 1: Introduction=memory/PlotAgent/plot/scenes/Scene_1_Introduction.txt
-Scene 2: The First Clue=memory/PlotAgent/plot/scenes/Scene_2_The_First_Clue.txt
-Scene 3: The Veil’s Hunger=memory/PlotAgent/plot/scenes/Scene_3_The_Veil’s_Hunger.txt
-Scene 4: The Truth in the Ruins=memory/PlotAgent/plot/scenes/Scene_4_The_Truth_in_the_Ruins.txt
-Scene 5: The Choice=memory/PlotAgent/plot/scenes/Scene_5_The_Choice.txt
-Scene 6: The Cost=memory/PlotAgent/plot/scenes/Scene_6_The_Cost.txt
+Scene 2: The First Mark=memory/PlotAgent/plot/scenes/Scene_2_The_First_Mark.txt
+Scene 3: The Hollow Pact=memory/PlotAgent/plot/scenes/Scene_3_The_Hollow_Pact.txt
+Scene 4: The Road’s Hunger=memory/PlotAgent/plot/scenes/Scene_4_The_Road’s_Hunger.txt
+Scene 5: The Truth of the Road=memory/PlotAgent/plot/scenes/Scene_5_The_Truth_of_the_Road.txt
+Scene 6: The Choice=memory/PlotAgent/plot/scenes/Scene_6_The_Choice.txt

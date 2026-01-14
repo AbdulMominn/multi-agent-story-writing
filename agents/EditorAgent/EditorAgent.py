@@ -96,8 +96,6 @@ class EditorAgent(Agent):
     def generate(self, parameters: RequestParameters, llm_input="", mode="edit"):
         if mode == "edit":
             return self._load_scenes(parameters)
-        elif mode == "consistency_check":
-            return self.check_consistency(parameters)
         else:
             raise AttributeError("Mode not supported")
 

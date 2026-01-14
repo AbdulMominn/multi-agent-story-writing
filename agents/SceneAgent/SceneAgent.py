@@ -205,26 +205,25 @@ class SceneAgent(Agent):
 
         Future Events Summary (You can ignore this as well):
         Kael’s reckless flights draw the storm spirits’ attention, leading to his eventual rejection by the gull flock. Tomas, a young fisherman, begins following Kael’s aerial journeys, mesmerized by his freedom. Kael’s mother dies, and the flock turns against him, forcing him to seek refuge with Tomas. Tomas dreams of flying and realizes Kael is a bridge between earth and sky. During a storm, Tomas must choose whether to release Kael into the storm spirits or keep him grounded, ultimately setting him free. Months later, Tomas finds a single feather, hinting at Kael’s continued existence beyond the village. The gulls return to the cliffs, but Kael is gone, his spirit now part of the wind.        
-        \"\"\"
         
         Character Sheet:
-        Kael=memory/PlotAgent/plot/characters/Kael.txt
-        Kael’s mother=memory/PlotAgent/plot/characters/Kael’s_mother.txt
-        The elder gulls=memory/PlotAgent/plot/characters/The_elder_gulls.txt
-        The Flock=memory/PlotAgent/plot/characters/The_Flock.txt
-        The Sailor=memory/PlotAgent/plot/characters/The_Sailor.txt
-        Tomas=memory/PlotAgent/plot/characters/Tomas.txt
-        The villagers=memory/PlotAgent/plot/characters/The_villagers.txt
-        The Storm Spirits=memory/PlotAgent/plot/characters/The_Storm_Spirits.txt
-        Kael=memory/PlotAgent/plot/characters/Kael.txt
+        Kael=memory/CharacterAgent/characters/Kael.txt
+        Kael’s mother=memory/CharacterAgent/characters/Kael’s_mother.txt
+        The elder gulls=memory/CharacterAgent/characters/The_elder_gulls.txt
+        The Flock=memory/CharacterAgent/characters/The_Flock.txt
+        The Sailor=memory/CharacterAgent/characters/The_Sailor.txt
+        Tomas=memory/CharacterAgent/characters/Tomas.txt
+        The villagers=memory/CharacterAgent/characters/The_villagers.txt
+        The Storm Spirits=memory/CharacterAgent/characters/The_Storm_Spirits.txt
+        Kael=memory/CharacterAgent/characters/Kael.txt
         \"\"\"
         Example Output:
         \"\"\"
-        memory/PlotAgent/plot/characters/Kael.txt
-        memory/PlotAgent/plot/characters/Kael’s_mother.txt
-        memory/PlotAgent/plot/characters/The_elder_gulls.txt
-        memory/PlotAgent/plot/characters/The_Sailor.txt
-        memory/PlotAgent/plot/characters/The_Storm_Spirits.txt
+        memory/CharacterAgent/characters/Kael.txt
+        memory/CharacterAgent/characters/Kael’s_mother.txt
+        memory/CharacterAgent/characters/The_elder_gulls.txt
+        memory/CharacterAgent/characters/The_Sailor.txt
+        memory/CharacterAgent/characters/The_Storm_Spirits.txt
         \"\"\"
         
         Scene Outline:
