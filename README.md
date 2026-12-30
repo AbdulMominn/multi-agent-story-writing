@@ -1,62 +1,66 @@
-Use the Base.py as the base for the Agent classes
+# Multi-Agent Story Writing
 
-Uses ollama's ministral-3:8b model
+A Python storytelling system that coordinates specialized agents using a local Ollama model.
 
-# Simple AI Storytelling System
+## Overview
 
-Generate the story with the 4-agent System.
+The user supplies a genre, tone, writing style and main idea. The orchestrator creates a plot, develops characters and scenes, and passes the result to an editor before combining the story output.
 
----
+## Technology stack
 
-## Authors
+- Python
+- Ollama with `ministral-3:8b`
+- Requests and Python dotenv
+- Jupyter notebook interface
 
-### Liudmyla Zhukova (liudmyla.zhukova@student.kdg.be)
-### Abdul Momin (abdulmomin.momin@student.kdg.be)
+## Agent workflow
 
----
+1. The plot agent develops the outline and scene summaries.
+2. The character agent creates character information.
+3. The scene agent develops scenes from the inputs.
+4. The editor agent edits the generated material.
+5. The orchestrator combines and saves the story.
 
-## Description
+## Local setup
 
-As a user you can input the desired `Genre`, `Tone`, `Writing Style`, and `Main Idea`. The System will then generate the `Plot outline`, `Character Sheets`, `Scenes`, and finally combine it all into the `Story`.
+### Prerequisites
 
----
+- Python 3.10 or later
+- Ollama installed and available on the command line
+- The `ministral-3:8b` model
 
-## Getting Started
+From the repository root
 
-Make sure to:
-- Have `Ollama` installed on your machine;
-- Have `python 3.10` or higher;
-- Install all the dependencies from `requirements.txt` using command `pip install -r requirements.txt` in the root folder of the project;
-- Make sure your machine can run ollama's `ministral-3:8b` model
+```bash
+ollama pull ministral-3:8b
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install python-dotenv ollama jupyter
+```
 
----
+The additional packages are used by the source or notebook and are not all listed in `requirements.txt`.
 
-## Acknowledgments
+## Run
 
-* ChatGPT <3
+Start Jupyter from the repository root
 
----
+```bash
+jupyter notebook
+```
 
-## The initial plan of the System (It changed)
-https://docs.google.com/document/d/1LZROiWqrdolTouDdiueTyE8DrEHh5C0dOaD5z9ivmOw/edit?usp=sharing
+Open `GenerateStory.ipynb` and follow its cells. The orchestrator prompts for the story inputs and saves generated material. Review the notebook and output paths before running it.
 
----
+## Project structure
 
-## The Project Description
-
-### Plot Agent
-
-- Generates `Plot Outline` based on the user input (`Genre`, `Tone`, `Writing Style`, and `Main Idea`).
-- `Summarizes the Past&Future` events for every Scene for the `Scene Agent` to make better scenes.
-
-### Character Agent
-
-- Creates the `Character Sheets` based on the `Plot Outline` and `Charcater Summary`.
-
-### Scene Agent
-
-- Generates the `Scenes` one by one using the `Character Sheets` and `Scene Summary`.
-
-### Editor Agent
-
-- 
+```text
+StoryOchestrator/     Story workflow orchestration
+agents/
+  PlotAgent/          Plot and scene outline
+  CharacterAgent/     Character generation
+  SceneAgent/         Scene generation
+  EditorAgent/        Editing
+  Base.py             Shared agent definitions
+llm/                  Ollama startup helpers
+GenerateStory.ipynb    Notebook entry point
+```
